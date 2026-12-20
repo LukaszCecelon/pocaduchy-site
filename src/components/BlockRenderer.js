@@ -254,8 +254,10 @@ function OsadzenieBlock({src, tytul, kotwica, wysokosc, linkTekst}) {
         const teraz = parseFloat(ramka.style.height) || 0;
         if (!(nowa > 0) || Math.abs(nowa - teraz) < 2) return;
         // Bezpiecznik: tresc zalezna od wysokosci ramki (np. min-height: 100vh
-        // z paddingiem) rosnie przy kazdym pomiarze. Kilka wzrostow w sekundzie
-        // = petla, wiec wracamy do stalej wysokosci i przestajemy obserwowac.
+        // z paddingiem) rosnie przy kazdym pomiarze. Kilka wzrostow z rzedu
+        // w ciagu sekundy, bez zadnego zmniejszenia = petla, wiec wracamy do
+        // stalej wysokosci i przestajemy obserwowac. Zwykla obsluga narzedzia
+        // (opis raz dluzszy, raz krotszy) zeruje licznik przy kazdym spadku.
         const czas = Date.now();
         if (nowa > teraz) {
           wzrosty = wzrosty.filter((t) => czas - t < 1000).concat(czas);
@@ -264,6 +266,8 @@ function OsadzenieBlock({src, tytul, kotwica, wysokosc, linkTekst}) {
             ramka.style.height = stala;
             return;
           }
+        } else {
+          wzrosty = [];
         }
         ramka.style.height = `${nowa}px`;
       };
