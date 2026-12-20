@@ -25,6 +25,37 @@ const LATEST_EPISODE = episodesData.episodes.filter((e) => !e.isShort)[0];
 // Liczba subskrybentów z auto-generowanego subscribers.json (fetch-subscribers.mjs).
 const SUBSCRIBERS = subscribersData?.count;
 
+// Teksty nagłówka strony głównej (edycja w content/strona-glowna.json).
+const HERO = stronaGlowna.hero;
+
+// Akapit z JSON-a może mieć linki w zapisie Markdowna [tekst](adres).
+// Wystarcza do jednego, dwóch linków w zdaniu, bez całego parsera Markdowna
+// w paczce strony głównej. Linki zewnętrzne otwierają się w nowej karcie.
+function zLinkami(tekst) {
+  const czesci = [];
+  const wzor = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let ostatni = 0;
+  let m;
+  while ((m = wzor.exec(tekst)) !== null) {
+    if (m.index > ostatni) czesci.push(tekst.slice(ostatni, m.index));
+    const zewnetrzny = /^https?:\/\//.test(m[2]);
+    czesci.push(
+      zewnetrzny ? (
+        <a key={m.index} href={m[2]} target="_blank" rel="noopener noreferrer">
+          {m[1]}
+        </a>
+      ) : (
+        <Link key={m.index} to={m[2]}>
+          {m[1]}
+        </Link>
+      ),
+    );
+    ostatni = m.index + m[0].length;
+  }
+  if (ostatni < tekst.length) czesci.push(tekst.slice(ostatni));
+  return czesci;
+}
+
 // Parametryczne koło zębate (18 zębów trapezowych) liczone matematycznie,
 // wyśrodkowane w (0,0) — dzięki temu grupa może się obracać wokół środka.
 const TEETH = 18;
@@ -379,34 +410,38 @@ function Hero() {
         <div className={`${styles.heroCopy} ${styles.rise}`}>
           <div className={styles.eyebrow}>
             <span className={styles.eyebrowBar} />
-            <span>Kanał o inżynierii i konstruowaniu</span>
+            <span>{HERO.nadTytulem}</span>
           </div>
           <h1 className={styles.heroTitle}>
-            <span className={styles.heroTitleInner}>
-              Konstruowanie maszyn tak, jak wygląda naprawdę.
-            </span>
+            <span className={styles.heroTitleInner}>{HERO.tytul}</span>
           </h1>
-          <p className={styles.heroLead}>
-            Rysunki, CAD, druk 3D i montaż: decyzje, koszty i błędy, których
-            nikt inny nie pokazuje. Zapraszam Was do świata, którego jeszcze
-            nikt nie pokazał na polskim YouTube.
-          </p>
+          {HERO.akapity.map((akapit, i) => (
+            <p
+              key={i}
+              className={`${styles.heroLead} ${
+                i < HERO.akapity.length - 1 ? styles.heroLeadDalej : ''
+              }`}>
+              {zLinkami(akapit)}
+            </p>
+          ))}
           <div className={styles.heroActions}>
             <a
               href={YOUTUBE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className={`${styles.btnPrimary} pc-cut`}>
-              Subskrybuj na YouTube →
+              {HERO.przyciskYoutube}
             </a>
             <Link to="/blog/" className={`${styles.btnGhost} pc-cut`}>
-              Czytaj artykuły
+              {HERO.przyciskArtykuly}
             </Link>
           </div>
           {SUBSCRIBERS ? (
             <p className={styles.subscriberNote}>
-              Już {new Intl.NumberFormat('pl-PL').format(SUBSCRIBERS)} osób ogląda,
-              jak to robię.
+              {HERO.licznik.replace(
+                '{liczba}',
+                new Intl.NumberFormat('pl-PL').format(SUBSCRIBERS),
+              )}
             </p>
           ) : null}
         </div>
@@ -415,8 +450,8 @@ function Hero() {
             <span className={styles.orbitRing} />
             <div className={styles.heroBadge}>
               <img
-                src={useBaseUrl('/img/pocaduchy-logo.png')}
-                alt="Łukasz Cecelon, inżynier konstruktor i autor kanału poCADuchy"
+                src={useBaseUrl(HERO.zdjecie.src)}
+                alt={HERO.zdjecie.alt}
                 width="252"
                 height="252"
               />

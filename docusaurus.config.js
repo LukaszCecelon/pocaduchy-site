@@ -209,6 +209,7 @@ const config = {
             name: 'Łukasz Cecelon',
             jobTitle: 'Inżynier konstruktor',
             url: SITE,
+            image: `${SITE}/img/lukasz-cecelon-robot.jpg`,
             sameAs: [
               'https://youtube.com/@pocaduchy',
               'https://www.linkedin.com/in/lukaszcecelon',

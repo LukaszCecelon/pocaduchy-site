@@ -296,6 +296,19 @@
   max-width: 520px;
   margin: 0 0 36px;
 }
+.heroLeadDalej {
+  margin-bottom: 16px;
+}
+.heroLead a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-underline-offset: 3px;
+}
+.heroLead a:hover,
+.heroLead a:focus-visible {
+  text-decoration-color: currentColor;
+}
 
 .heroActions {
   display: flex;

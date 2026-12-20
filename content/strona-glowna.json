@@ -1,5 +1,21 @@
 {
   "_opis": "Teksty bloku z tablicami i kalkulatorami na stronie głównej. Tytuły i opisy kart biorą się z plików Wiedzy i z content/narzedzia.json, tu są tylko etykiety i wybór tablic (slugi z content/wiedza).",
+  "hero": {
+    "_opis": "Teksty nagłówka strony głównej (hero). W akapitach link zapisujesz jak w Markdownie: [tekst](adres). W liczniku {liczba} zastępuje aktualna liczba subskrybentów.",
+    "nadTytulem": "Kanał o inżynierii i konstruowaniu",
+    "tytul": "Konstruowanie maszyn tak, jak wygląda naprawdę.",
+    "akapity": [
+      "Cześć! Jestem Łukasz Cecelon, konstruktor maszyn z Mielca. Projektuję maszyny i stanowiska zrobotyzowane, a tutaj możecie zobaczyć, czym się zajmuję, co jest na [moim YouTube](https://youtube.com/@pocaduchy), a inni konstruktorzy mogą poczytać trochę merytoryki.",
+      "Rysunki, CAD, druk 3D i montaż: decyzje, koszty i błędy, których nikt inny nie pokazuje. Zapraszam Was do świata, którego jeszcze nikt nie pokazał na polskim YouTube."
+    ],
+    "przyciskYoutube": "Subskrybuj na YouTube →",
+    "przyciskArtykuly": "Czytaj artykuły",
+    "licznik": "Już {liczba} osób ogląda, jak to robię.",
+    "zdjecie": {
+      "src": "/img/lukasz-cecelon-robot.jpg",
+      "alt": "Łukasz Cecelon, konstruktor maszyn, przy robocie przemysłowym w hali montażowej"
+    }
+  },
   "tablice": {
     "naglowek": "Tablice i kalkulatory",
     "etykietaTablicy": "Tablica",
