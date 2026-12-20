@@ -372,7 +372,9 @@ function Hero() {
   const {faza, rysunek, webgl} = useSekwencjaOtwarcia();
   return (
     <div className={styles.hero} ref={heroRef}>
-      <Cad3dViewport faza={faza} rysunek={rysunek} webgl={webgl} />
+      {/* Widok CAD stoi w DOM za tekstem hero, choć wizualnie leży pod nim
+          (absolute + z-index). Roboty bez CSS, w tym roboty AI, czytają
+          wtedy najpierw nagłówek i lead, a nie napisy z tabliczki CAD. */}
       <div className={styles.heroGrid}>
         <div className={`${styles.heroCopy} ${styles.rise}`}>
           <div className={styles.eyebrow}>
@@ -422,6 +424,7 @@ function Hero() {
           </div>
         </div>
       </div>
+      <Cad3dViewport faza={faza} rysunek={rysunek} webgl={webgl} />
     </div>
   );
 }

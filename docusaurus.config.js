@@ -7,6 +7,9 @@ import {readFileSync, existsSync} from 'node:fs';
 // tresci (narzedzia, huby) wychodza bez lastmod: lepiej nic niz zgadywanie.
 const INDEKS_STRON = new URL('./src/data/strony-indeks.json', import.meta.url);
 const PLIK_ODCINKOW = new URL('./src/data/episodes.json', import.meta.url);
+// Dane administratora z tego samego pliku co polityka prywatnosci: pusty NIP
+// w content/prawne.json zdejmuje go tez z danych strukturalnych.
+const ADMINISTRATOR = JSON.parse(readFileSync(new URL('./content/prawne.json', import.meta.url), 'utf8')).administrator;
 const STRONY_Z_INDEKSU = existsSync(INDEKS_STRON) ? JSON.parse(readFileSync(INDEKS_STRON, 'utf8')) : [];
 const DATY_ZMIAN = new Map(STRONY_Z_INDEKSU.filter((s) => s.zmiana).map((s) => [s.url, s.zmiana]));
 
@@ -190,6 +193,13 @@ const config = {
     // AI używają tego do zrozumienia i cytowania źródła.
     function structuredData() {
       const SITE = 'https://pocaduchy.pl';
+      // Ten sam adres co na /o-mnie (ProfilePage): miejscowosc, bez ulicy.
+      const ADRES = {
+        '@type': 'PostalAddress',
+        addressLocality: 'Mielec',
+        addressRegion: 'podkarpackie',
+        addressCountry: 'PL',
+      };
       const graph = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -204,11 +214,18 @@ const config = {
               'https://www.linkedin.com/in/lukaszcecelon',
               'https://www.tiktok.com/@pocaduchy',
             ],
+            address: ADRES,
             knowsAbout: [
               'konstruowanie maszyn',
               'projektowanie CAD',
+              'Autodesk Inventor',
+              'SOLIDWORKS',
+              'stanowiska zrobotyzowane',
+              'chwytaki robotów',
               'rysunek techniczny',
               'tolerancje i pasowania',
+              'dyrektywa maszynowa i ocena ryzyka',
+              'ATEX',
               'druk 3D',
               'dobór materiałów konstrukcyjnych',
             ],
@@ -217,6 +234,18 @@ const config = {
             '@type': 'Organization',
             '@id': `${SITE}/#organizacja`,
             name: 'poCADuchy',
+            legalName: ADMINISTRATOR.nazwa,
+            ...(ADMINISTRATOR.nip ? {taxID: ADMINISTRATOR.nip} : {}),
+            address: ADRES,
+            areaServed: {'@type': 'Country', name: 'Polska'},
+            knowsAbout: [
+              'projektowanie maszyn',
+              'projektowanie stanowisk zrobotyzowanych',
+              'dokumentacja wykonawcza',
+              'automatyzacja produkcji',
+              'druk 3D prototypów',
+              'audyt standardów biura konstrukcyjnego',
+            ],
             url: SITE,
             logo: `${SITE}/img/pocaduchy-logo.png`,
             image: `${SITE}/img/og-pocaduchy.jpg`,
@@ -228,7 +257,7 @@ const config = {
               'https://www.tiktok.com/@pocaduchy',
             ],
             description:
-              'Kanał YouTube i baza wiedzy o konstruowaniu maszyn: CAD, rysunek techniczny, dobór materiałów, druk 3D. Prowadzi inżynier konstruktor Łukasz Cecelon.',
+              'Działalność inżynierska Łukasza Cecelona (R&A Engineering, Mielec): projektowanie maszyn, urządzeń i stanowisk zrobotyzowanych dla firm z całej Polski. Do tego baza wiedzy, kalkulatory i kanał YouTube o konstruowaniu maszyn.',
           },
           {
             '@type': 'WebSite',

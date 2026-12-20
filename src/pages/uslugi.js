@@ -42,9 +42,19 @@ const USLUGI_JSON_LD = {
       parentOrganization: {'@id': `${SITE_URL}/#organizacja`},
       founder: {'@id': `${SITE_URL}/#lukasz`},
       areaServed: {'@type': 'Country', name: 'Polska'},
+      // Miejscowosc jak na /o-mnie, bez ulicy: pytania typu „konstruktor
+      // maszyn Podkarpacie” modele AI skladaja z adresu w danych.
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Mielec',
+        addressRegion: 'podkarpackie',
+        addressCountry: 'PL',
+      },
       availableLanguage: 'pl',
       knowsAbout: [
         'projektowanie maszyn',
+        'projektowanie stanowisk zrobotyzowanych',
+        'chwytaki robotów',
         'dokumentacja wykonawcza',
         'automatyzacja produkcji',
         'druk 3D',
