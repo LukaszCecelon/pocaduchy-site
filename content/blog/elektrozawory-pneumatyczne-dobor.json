@@ -3,7 +3,7 @@
   "seoTitle": "Elektrozawory 3/2, 5/2 i 5/3: rodzaje",
   "description": "Elektrozawory pneumatyczne w maszynach: czym różnią się zawory 3/2, 5/2 i 5/3, co oznacza NO i NC oraz jak czytać symbole zaworów w praktyce.",
   "date": "2025-07-31",
-  "dateModified": "2026-08-04",
+  "dateModified": "2026-12-20",
   "image": "/img/blog/elektrozawory-pneumatyczne-dobor-okladka.jpg",
   "linkedinUrl": "https://www.linkedin.com/pulse/z-pracy-konstruktora-elektrozawory-pneumatyncze-co-dobrze-cecelon-xqbxf/",
   "tags": [
@@ -43,7 +43,7 @@
     },
     {
       "type": "tekst",
-      "body": "**W skrócie:** Elektrozawór to zawór sterowany sygnałem elektrycznym, łącznik między PLC a siłownikami. Wybierasz między monostabilnym i bistabilnym, NO lub NC oraz liczbą portów: 3/2 do siłowników jednostronnych, 5/2 do dwustronnych, 5/3 ze środkiem zamkniętym, gdy chwytak nie może nic wypuścić po utracie zasilania.\n\nNie wiem jak Wam, ale do pewnego czasu etap doboru elektrozaworów był czymś, czego bardzo nie lubiłem robić. Głównie ze względu, że niekoniecznie byłem z nimi \"zaprzyjaźniony\". Tak naprawdę dopiero kiedy projektuję maszyny i linie w obszarze automatyzacji produkcji, ten temat stał się na tyle ważny, że postanowiłem usystematyzować sobie tę wiedzę.\n\nMyślę, że niejeden konstruktor też zderza się z tym zagadnieniem, dlatego postanowiłem zorganizować mini kompendium wiedzy - takiej najbardziej przydatnej na co dzień."
+      "body": "**W skrócie:** Elektrozawór to zawór sterowany sygnałem elektrycznym, łącznik między PLC a siłownikami. Wybierasz między monostabilnym i bistabilnym, NO lub NC oraz liczbą portów: 3/2 do siłowników jednostronnych, 5/2 do dwustronnych, 5/3 ze środkiem zamkniętym, gdy po utracie zasilania nie chcesz, żeby chwytak coś wypuścił.\n\nNie wiem jak Wam, ale do pewnego czasu etap doboru elektrozaworów był czymś, czego bardzo nie lubiłem robić. Głównie ze względu, że niekoniecznie byłem z nimi \"zaprzyjaźniony\". Tak naprawdę dopiero kiedy projektuję maszyny i linie w obszarze automatyzacji produkcji, ten temat stał się na tyle ważny, że postanowiłem usystematyzować sobie tę wiedzę.\n\nMyślę, że niejeden konstruktor też zderza się z tym zagadnieniem, dlatego postanowiłem zorganizować mini kompendium wiedzy - takiej najbardziej przydatnej na co dzień."
     },
     {
       "type": "tekst",
