@@ -4,7 +4,7 @@
   "seoTitle": "Chwytak robota: tool changer i czujnik próżni",
   "description": "Pokazuję projekt chwytaka robota: adapter, tool changer, ssawki i błąd czujnika, który pokazywał próżnię, choć w układzie jej nie było.",
   "czasTrwania": "16 min",
-  "lead": "Model 3D chwytaka wyglądał dobrze. Dopiero na maszynie okazało się, że mały system wymiany narzędzia potrafi wywinąć numer, którego w CAD nie widać. Przy okazji przejdziemy całą ścieżkę od kiści robota do ssawek.",
+  "lead": "W skrócie: Czujnik na generatorze próżni pokazywał detal, którego nie było, bo małe kanały w systemie wymiany narzędzia dawały duży spadek podciśnienia. Pomógł osobny czujnik z nastawą.\n\nModel 3D chwytaka wyglądał dobrze. Dopiero na maszynie okazało się, że mały system wymiany narzędzia potrafi wywinąć numer, którego w CAD nie widać. Przy okazji przejdziemy całą ścieżkę od kiści robota do ssawek.",
   "czegoSieDowiesz": [
     "Które wymiary kiści robota decydują o adapterze i skąd je wziąć",
     "Po co w chwytaku system wymiany narzędzia i czym się go obsługuje",

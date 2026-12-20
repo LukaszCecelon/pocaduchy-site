@@ -43,7 +43,7 @@
     },
     {
       "type": "tekst",
-      "body": "Nie wiem jak Wam, ale do pewnego czasu etap doboru elektrozaworów był czymś, czego bardzo nie lubiłem robić. Głównie ze względu, że niekoniecznie byłem z nimi \"zaprzyjaźniony\". Tak naprawdę dopiero kiedy projektuję maszyny i linie w obszarze automatyzacji produkcji, ten temat stał się na tyle ważny, że postanowiłem usystematyzować sobie tę wiedzę.\n\nMyślę, że niejeden konstruktor też zderza się z tym zagadnieniem, dlatego postanowiłem zorganizować mini kompendium wiedzy - takiej najbardziej przydatnej na co dzień."
+      "body": "**W skrócie:** Elektrozawór to zawór sterowany sygnałem elektrycznym, łącznik między PLC a siłownikami. Wybierasz między monostabilnym i bistabilnym, NO lub NC oraz liczbą portów: 3/2 do siłowników jednostronnych, 5/2 do dwustronnych, 5/3 ze środkiem zamkniętym, gdy chwytak nie może nic wypuścić po utracie zasilania.\n\nNie wiem jak Wam, ale do pewnego czasu etap doboru elektrozaworów był czymś, czego bardzo nie lubiłem robić. Głównie ze względu, że niekoniecznie byłem z nimi \"zaprzyjaźniony\". Tak naprawdę dopiero kiedy projektuję maszyny i linie w obszarze automatyzacji produkcji, ten temat stał się na tyle ważny, że postanowiłem usystematyzować sobie tę wiedzę.\n\nMyślę, że niejeden konstruktor też zderza się z tym zagadnieniem, dlatego postanowiłem zorganizować mini kompendium wiedzy - takiej najbardziej przydatnej na co dzień."
     },
     {
       "type": "tekst",

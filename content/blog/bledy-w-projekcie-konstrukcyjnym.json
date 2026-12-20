@@ -39,7 +39,7 @@
     },
     {
       "type": "tekst",
-      "body": "\"Podejdź na montaż - problem mamy\"\n\n\"Wpisałeś nie ten kod katalogowy do BOM\"\n\n\"Przewidziałeś za mało czasu na testy\""
+      "body": "**W skrócie:** Po błędzie najpierw nazwij go wprost, bez ukrywania. Potem zapisz, co się stało, dlaczego i jakie decyzje do tego doprowadziły, a wnioski wrzuć do bazy wiedzy na kolejny kick-off. Przed produkcją pomagają: kompletny model 3D, analiza kolizji, przegląd BOM i cały dzień na szukanie problemów.\n\n\"Podejdź na montaż - problem mamy\"\n\n\"Wpisałeś nie ten kod katalogowy do BOM\"\n\n\"Przewidziałeś za mało czasu na testy\""
     },
     {
       "type": "tekst",

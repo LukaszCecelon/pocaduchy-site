@@ -39,7 +39,7 @@
     },
     {
       "type": "tekst",
-      "body": "W projektowaniu maszyn spotykamy się z wieloma wyzwaniami - szczególnie konstruując urządzenia \"szyte na miarę\". Najczęściej przy takich tematach mamy część modułów zidentyfikowanych jako trudne, wymagające testów i prototypów. Jednak są również takie, które wydają się łatwe i przyjemne do narysowania."
+      "body": "**W skrócie:** Uważaj na elementy, które same się rysują. Pryzmatyczne palce chwytaka sprawiły, że detal po zwolnieniu ciśnienia obracał się wokół osi, a pomogły palce naciskające prostopadle do osi. Dziś testuję nawet łatwe ruchy, drukuję w 3D, nagrywam i planuję z automatykiem tryb TEST.\n\nW projektowaniu maszyn spotykamy się z wieloma wyzwaniami - szczególnie konstruując urządzenia \"szyte na miarę\". Najczęściej przy takich tematach mamy część modułów zidentyfikowanych jako trudne, wymagające testów i prototypów. Jednak są również takie, które wydają się łatwe i przyjemne do narysowania."
     },
     {
       "type": "tekst",

@@ -47,7 +47,7 @@
     },
     {
       "type": "tekst",
-      "body": "Gdzieś kiedyś przeczytałem, że dopóki projekt jest jeszcze w CAD, każdy błąd jest o rzędy wielkości tańszy i mniej czasochłonny do poprawy niż kiedy pojawia się na hali. Dlatego to tak ważne, żeby na etapie projektu eliminować wszystkie potencjalne pomyłki."
+      "body": "**W skrócie:** Błąd poprawiany w CAD dotyczy tylko Ciebie, na produkcji dochodzą zakupy i dostawca, na montażu także dział montażu i złomowanie. Sprawdź kolizje na całej długości ruchu, otwory, numery handlówek, dostęp serwisowy, wersje części, tolerancje i przewody, a na końcu daj model koledze.\n\nGdzieś kiedyś przeczytałem, że dopóki projekt jest jeszcze w CAD, każdy błąd jest o rzędy wielkości tańszy i mniej czasochłonny do poprawy niż kiedy pojawia się na hali. Dlatego to tak ważne, żeby na etapie projektu eliminować wszystkie potencjalne pomyłki."
     },
     {
       "type": "tekst",

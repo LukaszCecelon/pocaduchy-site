@@ -4,7 +4,7 @@
   "seoTitle": "Bambu Lab H2S: kalibracja, skurcz, nitkowanie",
   "description": "Jak skalibrować Bambu Lab H2S: nitkowanie, gródki, skurcz wymiaru i jakość powierzchni w wydrukach do zastosowań mechanicznych.",
   "czasTrwania": "10 min",
-  "lead": "Kupiłem kombajn i założyłem, że podpinam do prądu i drukuję. Półtora tygodnia popołudniami później wiem, że dobry sprzęt w rękach laika to dopiero połowa drogi. Cztery problemy i cztery konkretne nastawy.",
+  "lead": "W skrócie: Cztery nastawy na Bambu Lab H2S: suszenie filamentu przeciw nitkowaniu PETG, dłuższa retrakcja na gródki, skurcz 99,5 procent dla mojego filamentu i dwie kalibracje przepływu.\n\nKupiłem kombajn i założyłem, że podpinam do prądu i drukuję. Półtora tygodnia popołudniami później wiem, że dobry sprzęt w rękach laika to dopiero połowa drogi. Cztery problemy i cztery konkretne nastawy.",
   "czegoSieDowiesz": [
     "Skąd bierze się nitkowanie przy PETG i dlaczego suszenie filamentu nie jest opcjonalne",
     "Który parametr odpowiada za gródki na obrysie",

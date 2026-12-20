@@ -106,7 +106,22 @@ export default function OdcinekTemplate({
               {kanal ? <span>{formatShortDatePl(kanal.published)}</span> : null}
               {czasTrwania ? <span>{czasTrwania}</span> : null}
             </p>
-            {lead ? <p className={styles.lead}>{lead}</p> : null}
+            {/* Lead moze miec kilka akapitow rozdzielonych pusta linia;
+                pierwszy bywa skrotem „W skrócie: …” pod wyszukiwarki AI. */}
+            {lead
+              ? String(lead)
+                  .split(/\n\s*\n/)
+                  .filter(Boolean)
+                  .map((akapit, i) => {
+                    const skrot = akapit.match(/^W skrócie:\s*/);
+                    return (
+                      <p key={i} className={styles.lead}>
+                        {skrot ? <strong>W skrócie:</strong> : null}
+                        {skrot ? ` ${akapit.slice(skrot[0].length)}` : akapit}
+                      </p>
+                    );
+                  })
+              : null}
           </header>
 
           {/* youtube-nocookie: odtwarzacz nie zaklada ciasteczek dopoki widz

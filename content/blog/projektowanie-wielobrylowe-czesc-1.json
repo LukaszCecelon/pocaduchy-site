@@ -39,7 +39,7 @@
     },
     {
       "type": "tekst",
-      "body": "Dla początkujących użytkowników CAD hasło kojarzy się w większości z importowanymi modelami 3D, dla średniozaawansowanych - z czymś nie do końca użytecznym. Jednak kiedy w swojej pracy zaczynamy zastanawiać się, jak ją optymalizować, robić coś łatwiej, sprawniej lub ograniczać ilość błędów - temat projektowania wielobryłowego (Multi-body) robi się serio ciekawy."
+      "body": "**W skrócie:** Projektowanie wielobryłowe to tworzenie w jednej części oddzielnych brył zamiast dodawania materiału. Opłaca się przy nierozłącznych zespołach, idealnym dopasowaniu, głębokiej koncepcji i Master Layout, a nie przy wielu powtarzalnych elementach, symulacji ruchu i prostych złożeniach.\n\nDla początkujących użytkowników CAD hasło kojarzy się w większości z importowanymi modelami 3D, dla średniozaawansowanych - z czymś nie do końca użytecznym. Jednak kiedy w swojej pracy zaczynamy zastanawiać się, jak ją optymalizować, robić coś łatwiej, sprawniej lub ograniczać ilość błędów - temat projektowania wielobryłowego (Multi-body) robi się serio ciekawy."
     },
     {
       "type": "tekst",

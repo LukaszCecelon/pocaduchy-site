@@ -4,7 +4,7 @@
   "seoTitle": "Konstruktor tworzy aplikację z AI: case study",
   "description": "Raporty z serwisu i uruchomień robił każdy po swojemu. Jak zbudowałem z pomocą AI narzędzie, które je porządkuje, i co wyszło dopiero po oddaniu go monterom.",
   "czasTrwania": "8 min",
-  "lead": "Nie o projektowaniu maszyn przez sztuczną inteligencję, bo do tego jeszcze daleko. O czymś prostszym i bardziej użytecznym: budowaniu własnych narzędzi, które realnie skracają robotę w dziale.",
+  "lead": "W skrócie: Zbudowałem z AI aplikację do raportów z uruchomień i serwisu bez programowania: pierwszy etap to dobra instrukcja, drugi to testy, a braki wyszły dopiero u monterów.\n\nNie o projektowaniu maszyn przez sztuczną inteligencję, bo do tego jeszcze daleko. O czymś prostszym i bardziej użytecznym: budowaniu własnych narzędzi, które realnie skracają robotę w dziale.",
   "czegoSieDowiesz": [
     "Jak dzielę pracę z AI na dwa etapy i dlaczego pierwszy jest ważniejszy",
     "Co powinno znaleźć się w pierwszym zapytaniu, żeby nie zaczęło od kodowania",

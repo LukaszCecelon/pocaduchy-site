@@ -38,7 +38,7 @@
     },
     {
       "type": "tekst",
-      "body": "- Masz spotkanie kick-off i pada pytanie: ile czasu zajmie koncepcja, ile projekt szczegółowy, a ile dokumentacja?\n- Rozmawiasz z klientem i pada pytanie, ile czasu zakładacie na projektowanie.\n- Prowadzisz zespół projektowy i musisz oszacować, jak długo zajmie faza projektowania."
+      "body": "**W skrócie:** Są cztery metody: ocena ekspercka, analogia do wcześniejszych projektów, estymacja parametryczna i trzy scenariusze (PERT). Najlepiej łączyć je hybrydowo: na początku ekspert i analogia, po dopracowaniu zakresu parametrycznie, a dla ryzykownych etapów PERT.\n\n- Masz spotkanie kick-off i pada pytanie: ile czasu zajmie koncepcja, ile projekt szczegółowy, a ile dokumentacja?\n- Rozmawiasz z klientem i pada pytanie, ile czasu zakładacie na projektowanie.\n- Prowadzisz zespół projektowy i musisz oszacować, jak długo zajmie faza projektowania."
     },
     {
       "type": "tekst",
