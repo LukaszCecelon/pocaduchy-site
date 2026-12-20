@@ -1,0 +1,110 @@
+{
+  "title": "Ile maszyny specjalnej jest w maszynie specjalnej?",
+  "seoTitle": "Standaryzacja maszyn. Ile czasu zyskuje konstruktor?",
+  "description": "Kiedy zwraca się standaryzacja w projektowaniu maszyn? Przykłady z SURE Solutions, kalkulator czasu konstruktora i karuzela PDF do pobrania.",
+  "date": "2026-12-20",
+  "image": "/img/blog/ile-maszyny-specjalnej-w-maszynie-specjalnej-maszyna-montazowa.jpg",
+  "tags": [
+    "zarządzanie projektem",
+    "koszty",
+    "praca konstruktora"
+  ],
+  "related": [
+    "standaryzacja-w-biurze-konstrukcyjnym",
+    "szacowanie-czasu-projektowania",
+    "elementy-znormalizowane-handlowki"
+  ],
+  "faq": [
+    {
+      "pytanie": "Jak policzyć, czy standaryzacja w projektowaniu maszyn się opłaca?",
+      "odpowiedz": "Od czasu przy obecnym sposobie pracy odejmij czas z gotowym standardem, pomnóż różnicę przez liczbę zastosowań i odejmij jednorazowy czas przygotowania standardu. W obu wariantach licz ten sam zakres pracy, aż do puszczenia dokumentacji na produkcję."
+    },
+    {
+      "pytanie": "Z czym porównać czas pracy z modułem z biblioteki?",
+      "odpowiedz": "Z tym, jak naprawdę pracujesz dziś. Jeśli i tak kopiujesz rozwiązania z poprzednich projektów, zysk jest dużo mniejszy, niż gdy porównujesz się z projektowaniem od zera. Moduł drzwi z przykładu zwraca się po dwóch użyciach w porównaniu z rysowaniem od zera, a w porównaniu z przeróbką kopii dopiero po sześciu."
+    },
+    {
+      "pytanie": "Kiedy poprawkę z montażu wprowadzić też do modułu w bibliotece?",
+      "odpowiedz": "Gdy wynika z samego modułu, na przykład przy rozstawie otworów z biblioteki monter za każdym razem ma problem z dojściem kluczem. Wtedy popraw model w bibliotece i jego dokumentację. Jeśli zmiana wynika z kolizji w jednej konkretnej maszynie, zostaw ją tylko w tym projekcie."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tekst",
+      "body": "**W skrócie:** Zysk ze standaryzacji zależy od tego, z czym porównujesz gotowy moduł. Przygotowanie szklanych drzwi do biblioteki zajmuje 6 h. W porównaniu z rysowaniem od zera zwraca się po dwóch użyciach, a z przeróbką kopii dopiero po sześciu. Przy całej maszynie 150 h poświęconych na standardy daje po pięciu projektach 350 h na plusie, a jeśli już dziś kopiujesz, wychodzisz na zero.\n\n**Szklane drzwi zaprojektowaliśmy raz. Użyliśmy ich już 20 razy. Ile godzin pracy konstruktora udało się dzięki temu odzyskać?**"
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/ile-maszyny-specjalnej-w-maszynie-specjalnej-maszyna-montazowa.jpg",
+      "alt": "Model CAD maszyny montażowej z osłonami, szklanymi drzwiami i stołem obrotowym",
+      "wyrownanie": "pelna-szerokosc",
+      "podpis": "SURE Solutions: automat do montażu trzech elementów."
+    },
+    {
+      "type": "osadzenie",
+      "src": "/pliki/ile-maszyny-specjalnej-w-maszynie-specjalnej-kalkulator.html",
+      "tytul": "Kalkulator standaryzacji",
+      "kotwica": "kalkulator",
+      "wysokosc": 1080,
+      "linkTekst": "Otwórz kalkulator na całym ekranie"
+    },
+    {
+      "type": "tekst",
+      "body": "„Czekaj… W której maszynie mieliśmy te fajne drzwi?”\n\nZałóżmy, że jutro znikają mi z biblioteki wszystkie modele standardowych podzespołów. Siadam do kolejnej maszyny, dochodzę do zabudowy i co robię?\n\nOtwieram poprzedni projekt i kopiuję drzwi. No przecież nie będę ich rysował od nowa 🙃\n\nI teraz mam problem. Jeśli chcę policzyć, ile czasu dała mi standaryzacja, to **z czym mam porównać wstawienie gotowego modułu?** Z projektowaniem od zera? Czy z tym, ile faktycznie zajęłoby mi znalezienie i przerobienie drzwi z poprzedniej maszyny?\n\nW kalkulatorze porównajcie dwa pierwsze warianty. W obu projekt ze standardami zajmuje 400 godzin. Wystarczy zmienić to, jak pracowaliśmy wcześniej, żeby po pięciu maszynach z 350 godzin na plusie zrobiło się… zero.\n\n## Co w tej maszynie jest specjalnego?\n\nMaszyna, którą widzicie na ilustracji, automatyzuje montaż trzech elementów. Naprawdę „specjalnych” jest w niej kilka mechanizmów i nad nimi to ja sobie bardzo chętnie posiedzę.\n\nA nad tym, jakie zawiasy zastosować w kolejnych, bardzo podobnych drzwiach? Już trochę mniej.\n\nPrzez trzy lata w [SURE Solutions](https://suresolutions.pl/) z projektu na projekt dokładaliśmy kolejne rozwiązania, z których dziś możemy korzystać. Jednym z pierwszych były właśnie szklane drzwi. **Zaprojektowaliśmy je raz, a wykorzystaliśmy już 20 razy.** W modelu zmieniamy wymiary skrzydła."
+    },
+    {
+      "type": "galeria",
+      "obrazy": [
+        {
+          "src": "/img/blog/ile-maszyny-specjalnej-w-maszynie-specjalnej-drzwi-1.jpg",
+          "alt": "Zabudowa maszyny ze szklanymi drzwiami i zamkiem"
+        },
+        {
+          "src": "/img/blog/ile-maszyny-specjalnej-w-maszynie-specjalnej-drzwi-2.jpg",
+          "alt": "Przeszklenie obok kolumny operatora"
+        },
+        {
+          "src": "/img/blog/ile-maszyny-specjalnej-w-maszynie-specjalnej-drzwi-3.jpg",
+          "alt": "Widok zawiasów, profili i przeszklenia w kolejnym projekcie"
+        }
+      ]
+    },
+    {
+      "type": "tekst",
+      "body": "## Co jeszcze powtarza się w naszych projektach?\n\n**Kolumna z panelem HMI.** W wielu naszych maszynach szafa sterownicza lądowała na górze. Panel operatora trzeba było zamontować sporo niżej. Kiedy wstawiałem gotową kolumnę, od razu wiedziałem, którędy poprowadzę przewody od szafy do panelu.\n\n**Dolne osłony.** Kawałek blachy, dwa uchwyty, cztery otwory. Ile może zająć narysowanie czegoś takiego? Dorzućcie teraz rysunek wykonawczy, sprawdzenie rozstawu otworów w ramie i pozostałe osłony dookoła maszyny. Nagle tych „chwil” zbiera się całkiem sporo.\n\n**Wnęka na pneumatykę.** Tu akurat podoba mi się jeszcze jedna rzecz. Jeżeli klient ma u siebie kilka naszych maszyn, to człowiek z utrzymania ruchu wie, gdzie szukać wyspy zaworowej i zespołu przygotowania powietrza.\n\nW tekście [Kopiuj-wklej po inżyniersku](/blog/standaryzacja-w-biurze-konstrukcyjnym/) pisałem, od czego można zacząć porządkowanie takich rozwiązań. Dzisiaj dorzuciłbym do tego jeszcze stoper. I włączyłbym go już w momencie, kiedy zaczynam szukać tych nieszczęsnych drzwi po starych projektach.\n\n## Ile czasu naprawdę odzyskuję na drzwiach?\n\nZałóżmy, że mam już działające drzwi w jednym z projektów. Żeby przygotować z nich moduł do biblioteki, potrzebuję dodatkowych **6 godzin**. Chcę uporządkować zależności w modelu, sprawdzić kilka wielkości skrzydła i zobaczyć, co po zmianie wymiarów dzieje się z rysunkiem.\n\nPrzy [szacowaniu czasu projektowania](/blog/szacowanie-czasu-projektowania/) liczę pracę aż do momentu, w którym mogę puścić dokumentację na produkcję. Dla kolejnego kompletu drzwi przyjmijmy takie przykładowe czasy."
+    },
+    {
+      "type": "tabela",
+      "markdown": "| Sposób pracy | Czas |\n|:---|---:|\n| Projektuję od zera | 4 h |\n| Wyszukuję i przerabiam drzwi ze starego projektu | 2 h |\n| Dopasowuję gotowy moduł z biblioteki | 1 h |"
+    },
+    {
+      "type": "tekst",
+      "body": "Gdybym za każdym razem zaczynał od zera, odzyskiwałbym 3 godziny. Po dwóch kolejnych zastosowaniach odrobiłbym całe 6 godzin.\n\nTyle że ja bym te drzwi skopiował 😉 Przerobienie kopii zajmuje mi 2 godziny, a dopasowanie modułu godzinę. Zyskuję więc godzinę na komplecie. **Po sześciu wychodzę na zero. Dopiero przy siódmym jestem godzinę do przodu.**\n\nDlatego nie pomnożyłem naszych 20 zastosowań przez jakąś stawkę i nie pochwaliłem się tutaj kwotą oszczędności. Liczba zastosowań pochodzi z naszych projektów. Czasy w tabeli przyjąłem na potrzeby przykładu.\n\n## A ile kosztuje projekt mechaniczny całej maszyny?\n\nPopatrzmy na przykład z karuzeli. Załóżmy, że cena maszyny wynosi **500 000 zł netto**, a godzinę pracy konstruktora wyceniamy na **150 zł**. Uwzględniam tu wszystkie powtarzalne rozwiązania w projekcie mechanicznym. To symulacja, bez danych z wyceny konkretnej maszyny SURE Solutions."
+    },
+    {
+      "type": "tabela",
+      "markdown": "| Projekt mechaniczny | Od zera | Ze standardami |\n|:---|---:|---:|\n| Czas pracy | 500 h | 400 h |\n| Wartość pracy | 75 000 zł | 60 000 zł |\n| Udział w cenie maszyny | 15% | 12% |"
+    },
+    {
+      "type": "tekst",
+      "body": "W tych 400 godzinach mieści się już dopasowanie i sprawdzenie gotowych rozwiązań. Na jednej maszynie odzyskuję 100 godzin. Przy naszej przykładowej stawce to 15 000 zł.\n\nNo dobra, a kto te standardy przygotował i ile mu to zajęło?\n\nZałóżmy, że zespół poświęcił na to dodatkowo 150 godzin. Po pierwszej maszynie brakuje nam jeszcze 50 godzin do odrobienia tego czasu. Po drugiej jesteśmy już 50 godzin do przodu.\n\n> **5 × 100 h − 150 h = 350 h**  \n> Przy 150 zł/h odzyskany czas ma wartość **52 500 zł**.\n\nNo i wracamy do kopiowania. Jeśli dzięki poprzednim projektom już dzisiaj robię podobną maszynę w 430 godzin, to odzyskuję tylko 30 godzin na projekcie. Pięć maszyn po 30 godzin daje akurat tyle, ile zajęło mi przygotowanie standardów. **Dopiero szósta maszyna daje mi 30 godzin na plusie.**\n\n[↑ Wróć do kalkulatora](#kalkulator)\n\nCzy po odzyskaniu 100 godzin w kasie firmy zostanie dodatkowe 15 000 zł? Jeżeli w tym czasie dłużej potestuję najtrudniejszy mechanizm maszyny, to nadal przepracuję te 100 godzin. Być może dzięki temu uniknę jego przeróbki na uruchomieniu. A może w tym czasie zacznę już kolejny projekt. Każdy z tych przypadków inaczej wpłynie na wynik firmy.\n\n## W której wersji były te fajne drzwi?\n\nNa koniec jeszcze jedna sytuacja. Załóżmy, że na montażu trzeba było przesunąć zawias. Konstruktor poprawił model i rysunek w bieżącym projekcie. Maszyna wyjechała do klienta. Pół roku później ktoś wstawia drzwi z biblioteki.\n\nJak myślicie, w którym miejscu ma zawias?\n\nPrzy takiej poprawce zadałbym sobie jedno pytanie. Czy zawias przesunęliśmy, bo akurat w tej maszynie kolidował z sąsiednim podajnikiem, czy dlatego, że przy naszym rozstawie otworów monter za każdym razem ma problem z dojściem kluczem?\n\nW pierwszym przypadku zostawiłbym zmianę w projekcie. W drugim poprawiłbym również model w bibliotece i jego dokumentację. Inaczej za pół roku razem z drzwiami skopiujemy sobie tę samą robotę na montażu.\n\n**A co u Was w maszynach specjalnych już dawno przestało być „specjalne”?**"
+    },
+    {
+      "type": "tekst",
+      "body": "## Karuzela do pobrania\n\nNa ośmiu planszach zebrałem widoki drzwi, kolumn HMI, osłon i wnęk na pneumatykę z naszych projektów w SURE Solutions. Do tego obliczenia dla pięciu maszyn."
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/ile-maszyny-specjalnej-w-maszynie-specjalnej-okladka-pdf.jpg",
+      "alt": "Okładka karuzeli o standaryzacji w SURE Solutions"
+    },
+    {
+      "type": "plik",
+      "src": "/pliki/ile-maszyny-specjalnej-w-maszynie-specjalnej-karuzela.pdf",
+      "tytul": "Ile maszyny specjalnej jest w maszynie specjalnej? (karuzela PDF)",
+      "opis": "Osiem plansz: drzwi, kolumny HMI, osłony i wnęki na pneumatykę z projektów SURE Solutions oraz obliczenia dla pięciu maszyn.",
+      "format": "PDF, 8 stron",
+      "waga": "5,2 MB"
+    }
+  ]
+}

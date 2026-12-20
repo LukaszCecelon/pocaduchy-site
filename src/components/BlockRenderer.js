@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useRef} from 'react';
 import ReactMarkdown from 'react-markdown';
 import GithubSlugger from 'github-slugger';
 import remarkGfm from 'remark-gfm';
@@ -210,6 +210,93 @@ function PlikBlock({src, tytul, opis, format, waga}) {
       </span>
       {szczegoly ? <span className={styles.plikMeta}>{szczegoly}</span> : null}
     </a>
+  );
+}
+
+// Osadzone narzedzie HTML z tej samej domeny (np. kalkulator dolaczony do
+// artykulu w /pliki/). Ramka dopasowuje wysokosc do tresci, wiec czytelnik
+// nie ma drugiego paska przewijania. Gdyby dokument byl z innej domeny,
+// zostaje stala wysokosc i wlasne przewijanie ramki. Link pod ramka otwiera
+// narzedzie na calym ekranie i dziala tez bez JavaScriptu.
+function OsadzenieBlock({src, tytul, kotwica, wysokosc, linkTekst}) {
+  const url = useBaseUrl(src);
+  const ramkaRef = useRef(null);
+
+  useEffect(() => {
+    const ramka = ramkaRef.current;
+    if (!ramka) return undefined;
+    const stala = `${wysokosc || 900}px`;
+    let obserwator = null;
+    const dopasuj = () => {
+      let dok = null;
+      try {
+        dok = ramka.contentDocument;
+      } catch (e) {
+        dok = null;
+      }
+      // Brak dostepu (inna domena): stala wysokosc i wlasne przewijanie.
+      if (!dok) {
+        ramka.style.height = stala;
+        return;
+      }
+      // Poczatkowy pusty dokument ramki: czekamy na zdarzenie load.
+      if (dok.URL === 'about:blank' || dok.readyState === 'loading') return;
+      const obszar = dok.querySelector('main') || dok.body;
+      if (!obszar || !dok.defaultView) return;
+      const okno = dok.defaultView;
+      let wzrosty = [];
+      const ustaw = () => {
+        // Dolna krawedz tresci liczona od gory dokumentu plus dolny margines
+        // body: obejmuje marginesy i wszystko, co stoi nad <main>.
+        const dol = obszar.getBoundingClientRect().bottom + okno.scrollY;
+        const margines = parseFloat(okno.getComputedStyle(dok.body).marginBottom) || 0;
+        const nowa = Math.ceil(dol + margines);
+        const teraz = parseFloat(ramka.style.height) || 0;
+        if (!(nowa > 0) || Math.abs(nowa - teraz) < 2) return;
+        // Bezpiecznik: tresc zalezna od wysokosci ramki (np. min-height: 100vh
+        // z paddingiem) rosnie przy kazdym pomiarze. Kilka wzrostow w sekundzie
+        // = petla, wiec wracamy do stalej wysokosci i przestajemy obserwowac.
+        const czas = Date.now();
+        if (nowa > teraz) {
+          wzrosty = wzrosty.filter((t) => czas - t < 1000).concat(czas);
+          if (wzrosty.length > 5) {
+            if (obserwator) obserwator.disconnect();
+            ramka.style.height = stala;
+            return;
+          }
+        }
+        ramka.style.height = `${nowa}px`;
+      };
+      if (obserwator) obserwator.disconnect();
+      if (typeof ResizeObserver === 'function') {
+        obserwator = new ResizeObserver(ustaw);
+        obserwator.observe(obszar);
+      }
+      ustaw();
+    };
+    ramka.addEventListener('load', dopasuj);
+    dopasuj();
+    return () => {
+      ramka.removeEventListener('load', dopasuj);
+      if (obserwator) obserwator.disconnect();
+    };
+  }, [wysokosc]);
+
+  return (
+    <div id={kotwica || undefined} className={styles.osadzenie}>
+      <iframe
+        ref={ramkaRef}
+        src={url}
+        title={tytul}
+        className={styles.osadzenieRamka}
+        style={{height: `${wysokosc || 900}px`}}
+      />
+      {linkTekst ? (
+        <a href={url} className={styles.osadzenieLink}>
+          {linkTekst}
+        </a>
+      ) : null}
+    </div>
   );
 }
 
@@ -888,6 +975,7 @@ const BLOCK_COMPONENTS = {
   rysunek: RysunekBlock,
   galeria: GaleriaBlock,
   plik: PlikBlock,
+  osadzenie: OsadzenieBlock,
   tabela: TabelaBlock,
   wzor: WzorBlock,
   tabelaPierscieni: TabelaPierscieniBlock,
