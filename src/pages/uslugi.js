@@ -34,9 +34,9 @@ const USLUGI_JSON_LD = {
   '@graph': [
     {
       '@type': 'ProfessionalService',
-      '@id': `${SITE_URL}/uslugi#uslugi`,
+      '@id': `${SITE_URL}/uslugi/#uslugi`,
       name: 'poCADuchy - usługi konstrukcyjne',
-      url: `${SITE_URL}/uslugi`,
+      url: `${SITE_URL}/uslugi/`,
       email: CONTACT_EMAIL,
       image: `${SITE_URL}/img/og-pocaduchy.jpg`,
       parentOrganization: {'@id': `${SITE_URL}/#organizacja`},
@@ -81,7 +81,7 @@ const USLUGI_JSON_LD = {
       ? [
           {
             '@type': 'FAQPage',
-            '@id': `${SITE_URL}/uslugi#pytania`,
+            '@id': `${SITE_URL}/uslugi/#pytania`,
             mainEntity: FAQ.map((p) => ({
               '@type': 'Question',
               name: p.pytanie,

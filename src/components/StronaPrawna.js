@@ -115,13 +115,15 @@ function Sekcja({sekcja}) {
 // Wspolny szablon dokumentow prawnych. Tresc siedzi w content/prawne.json,
 // tutaj jest wylacznie sposob jej pokazania.
 export default function StronaPrawna({dokument, sciezka}) {
+  const kanoniczna = sciezka.endsWith('/') ? sciezka : `${sciezka}/`;
   const d = prawne[dokument];
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    '@id': `${SITE_URL}${sciezka}#strona`,
-    url: `${SITE_URL}${sciezka}`,
+    // Adres kanoniczny z ukosnikiem: bez niego Google trafia na przekierowanie.
+    '@id': `${SITE_URL}${kanoniczna}#strona`,
+    url: `${SITE_URL}${kanoniczna}`,
     name: d.meta.tytul,
     description: d.meta.opis,
     inLanguage: 'pl-PL',

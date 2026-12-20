@@ -26,8 +26,8 @@ const {hero, dlaczego, sciezka, obszary, warsztat, kanaly, ostatnie, meta} = tre
 const AUTOR_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  '@id': `${SITE_URL}/o-mnie#profil`,
-  url: `${SITE_URL}/o-mnie`,
+  '@id': `${SITE_URL}/o-mnie/#profil`,
+  url: `${SITE_URL}/o-mnie/`,
   inLanguage: 'pl-PL',
   mainEntity: {
     '@type': 'Person',
@@ -36,7 +36,7 @@ const AUTOR_JSON_LD = {
     jobTitle: 'Inżynier konstruktor',
     description: tresc.biogram,
     email: CONTACT_EMAIL,
-    url: `${SITE_URL}/o-mnie`,
+    url: `${SITE_URL}/o-mnie/`,
     image: `${SITE_URL}/img/pocaduchy-logo-transparent.png`,
     address: {
       '@type': 'PostalAddress',

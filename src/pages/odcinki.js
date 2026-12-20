@@ -40,7 +40,7 @@ const GRUPY = DZIALY.map((d) => ({
 const EPISODES_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  '@id': `${SITE_URL}/odcinki#lista`,
+  '@id': `${SITE_URL}/odcinki/#lista`,
   name: 'Odcinki kanału poCADuchy',
   numberOfItems: EPISODES.length,
   itemListElement: EPISODES.map((ep, i) => ({
