@@ -106,22 +106,6 @@ export default function OdcinekTemplate({
               {kanal ? <span>{formatShortDatePl(kanal.published)}</span> : null}
               {czasTrwania ? <span>{czasTrwania}</span> : null}
             </p>
-            {/* Lead moze miec kilka akapitow rozdzielonych pusta linia;
-                pierwszy bywa skrotem „W skrócie: …” pod wyszukiwarki AI. */}
-            {lead
-              ? String(lead)
-                  .split(/\n\s*\n/)
-                  .filter(Boolean)
-                  .map((akapit, i) => {
-                    const skrot = akapit.match(/^W skrócie:\s*/);
-                    return (
-                      <p key={i} className={styles.lead}>
-                        {skrot ? <strong>W skrócie:</strong> : null}
-                        {skrot ? ` ${akapit.slice(skrot[0].length)}` : akapit}
-                      </p>
-                    );
-                  })
-              : null}
           </header>
 
           {/* youtube-nocookie: odtwarzacz nie zaklada ciasteczek dopoki widz
@@ -135,6 +119,28 @@ export default function OdcinekTemplate({
               allowFullScreen
             />
           </div>
+
+          {/* Wstep pod odtwarzaczem: film zaraz pod tytulem jest glowna trescia
+              ekranu (Google indeksuje wideo tylko na stronie do ogladania),
+              a lead nadal jest pierwszym tekstem strony dla robotow. Lead moze
+              miec kilka akapitow rozdzielonych pusta linia; pierwszy bywa
+              skrotem „W skrócie: …” pod wyszukiwarki AI. */}
+          {lead ? (
+            <div className={styles.wstep}>
+              {String(lead)
+                .split(/\n\s*\n/)
+                .filter(Boolean)
+                .map((akapit, i) => {
+                  const skrot = akapit.match(/^W skrócie:\s*/);
+                  return (
+                    <p key={i} className={styles.lead}>
+                      {skrot ? <strong>W skrócie:</strong> : null}
+                      {skrot ? ` ${akapit.slice(skrot[0].length)}` : akapit}
+                    </p>
+                  );
+                })}
+            </div>
+          ) : null}
 
           {czegoSieDowiesz.length > 0 && (
             <section className={styles.sekcja}>

@@ -40,7 +40,7 @@
   overflow: hidden;
   border: 1px solid var(--pc-border);
   background: var(--pc-navy);
-  margin: 0 0 34px;
+  margin: 0 0 24px;
 }
 
 .odtwarzacz iframe {
@@ -156,4 +156,9 @@
 /* Kilka akapitow leadu (np. „W skrócie” + wstep odcinka) */
 .lead + .lead {
   margin-top: 0.75em;
+}
+
+/* Wstep (lead) pod odtwarzaczem */
+.wstep {
+  margin: 0 0 34px;
 }
