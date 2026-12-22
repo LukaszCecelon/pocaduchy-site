@@ -33,6 +33,7 @@ Treść jest po polsku i jest kierowana do konstruktorów, inżynierów mechanik
 ## Artykuły
 
 - [Archiwum artykułów](https://pocaduchy.pl/blog/): wszystkie teksty o pracy konstruktora, CAD, doborze elementów i organizacji projektu.
+- [Koncepcja chwytaka do robota w 22 minuty (Claude 3D Builds)](https://pocaduchy.pl/blog/claude-3d-builds-chwytak-podcisnieniowy/): test nowej funkcji Claude'a na chwytaku podciśnieniowym do robota Mitsubishi RV-8CRL. Co Claude dobrał i policzył sam, lista rzeczy do sprawdzenia przed wykonaniem, formaty (STEP, STL, 3MF, OBJ) i ograniczenia 3D Builds z punktu widzenia konstruktora.
 - [Ile maszyny specjalnej jest w maszynie specjalnej](https://pocaduchy.pl/blog/ile-maszyny-specjalnej-w-maszynie-specjalnej/): kiedy zwraca się standaryzacja w projektowaniu maszyn. Szklane drzwi zaprojektowane raz i użyte 20 razy; przygotowanie modułu do biblioteki (6 h) zwraca się po 2 użyciach w porównaniu z rysowaniem od zera i po 6 w porównaniu z przeróbką kopii. Do tego kalkulator czasu konstruktora i karuzela PDF.
 - [Lider zespołu konstrukcyjnego](https://pocaduchy.pl/blog/lider-zespolu-konstrukcyjnego/): jak pogodzić projektowanie z prowadzeniem zespołu konstruktorów: budżet 40 godzin tygodnia lidera, priorytety zgłoszeń od P0 do P3, przybliżenie Kingmana oraz PDF i aplikacja EMOS 1.2 do pobrania.
 - [Jak dobrać sprzęgło](https://pocaduchy.pl/blog/dobor-sprzegla-do-aplikacji/): pięć typów sprzęgieł, które według autora obejmują zdecydowaną większość aplikacji automatyzacji, oraz cztery kryteria doboru.

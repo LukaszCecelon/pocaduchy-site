@@ -1,0 +1,92 @@
+{
+  "slug": "claude-3d-builds-chwytak-podcisnieniowy",
+  "title": "Koncepcja chwytaka do robota w 22 minuty. Co potrafi Claude 3D Builds?",
+  "seoTitle": "Claude 3D Builds: koncepcja chwytaka w 22 minuty",
+  "description": "Claude zaprojektował mi koncepcję chwytaka podciśnieniowego do robota. Co policzył sam, co trzeba sprawdzić i co 3D Builds może dać konstruktorom maszyn?",
+  "date": "2026-12-22",
+  "image": "/img/blog/claude-3d-builds-chwytak-podcisnieniowy-robot.jpg",
+  "linkedinUrl": "https://www.linkedin.com/posts/lukaszcecelon_claude-anthropic-ai-ugcPost-7541065759356203008-m-02/",
+  "tags": [
+    "praca konstruktora",
+    "CAD",
+    "pneumatyka"
+  ],
+  "related": [
+    "pozornie-latwe-miejsca-projektu",
+    "weryfikacja-cad-przed-produkcja",
+    "projektowanie-z-niepelnymi-danymi"
+  ],
+  "faq": [
+    {
+      "pytanie": "Czy Claude 3D Builds otwiera pliki Inventora albo SolidWorksa?",
+      "odpowiedz": "Nie. Trzeba najpierw wyeksportować model z CAD do STEP. Oprócz tego funkcja przyjmuje STL, 3MF i OBJ, a plik STEP może mieć do 400 MB."
+    },
+    {
+      "pytanie": "Czy model z 3D Builds da się dalej edytować w CAD?",
+      "odpowiedz": "Tak, po eksporcie do STEP. Dostajesz jednak samą geometrię, bez historii operacji. Części zbudowanych z siatki, na przykład ze skanu 3D, do STEP nie wyeksportujesz."
+    },
+    {
+      "pytanie": "Czy analizie wytrzymałości z 3D Builds można zaufać?",
+      "odpowiedz": "Traktuj ją jako szacunek na etapie koncepcji. Test sprawdza jedną część naraz i nie uwzględnia połączeń, przewrócenia ani nagłych uderzeń. Anthropic sam zaznacza, że projekt z pozytywnym wynikiem nadal może zawieść."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tekst",
+      "body": "**W skrócie:** Claude dostał ode mnie model robota i detalu, a po około 22 minutach miałem przygotowany model 3D - dobraną przyssawkę, wstępnie policzone ramię, animację cyklu i plik STEP. Wszystko to możliwe było dzięki nowej funkcji [3D Builds](https://claude.com/resources/articles/claude-3d-builds).\n\nTestowy pomysł: Robot ma pobrać aluminiowy detal z otworem ustawionym poziomo, a odłożyć go tak, żeby otwór był pionowo. Do dyspozycji jest przyssawka i kołnierz robota."
+    },
+    {
+      "type": "wideo",
+      "src": "/img/blog/claude-3d-builds-chwytak-podcisnieniowy-film.mp4",
+      "poster": "/img/blog/claude-3d-builds-chwytak-podcisnieniowy-robot.jpg",
+      "podpis": "Cały projekt od importu modeli do planu obróbki. Nagranie jest przyspieszone, w rzeczywistości trwało to około 22 minut.",
+      "petla": false
+    },
+    {
+      "type": "tekst",
+      "body": "## Co dostał Claude?\n\nModel robota Mitsubishi RV-8CRL, model detalu i takie polecenie:\n\n> „Zaprojektuj mi chwytak oparty o przyssawkę dla dostarczonego modelu 3D Robota, oraz sam detal. Przyssawkę zamodeluj sam, bo musisz ją dobrać tak naprawdę. Detal masz pobierać z miejsca, znaczy inaczej, robot będzie pobierał ten detal w takiej orientacji, że otwór jest jego osią równoległy do podłoża, a ma go odkładać tak, że ten otwór jest prostopadły do podłoża. W razie pytań zapytaj, a potem działaj.”\n\nJak widać, żadna specyfikacja. Mówiłem mniej więcej tak, jak do kolegi przy biurku obok. Zanim cokolwiek narysował, zadał cztery pytania:"
+    },
+    {
+      "type": "tabela",
+      "markdown": "| Pytanie Claude'a | Moja odpowiedź |\n|:---|:---|\n| Z czego jest detal? Objętość z modelu to 410 cm³, a masa decyduje o wielkości i liczbie przyssawek. | Aluminium, ok. 1,1 kg |\n| Od której strony robot ma dostęp do detalu przy pobieraniu? | Od góry |\n| Jaka jest powierzchnia detalu w miejscu chwytu? | Gładka i sucha |\n| Jak chcesz wykonać korpus chwytaka? | Frezowane aluminium |"
+    },
+    {
+      "type": "tekst",
+      "body": "O te same rzeczy zapytałbym klienta. Masa, dostęp, powierzchnia, technologia wykonania. Bez nich dobór przyssawki to zgadywanie.\n\n## Jeden obrót osi J6\n\nNajbardziej spodobało mi się samo ustawienie przyssawki. Stoi ona pod kątem 45° do osi J6, czyli ostatniej osi robota. Gdy robot trzyma J6 pochyloną o 45° do podłoża, sam obrót o 180° przestawia przyssawkę z pionu do poziomu, a otwór detalu z poziomu do pionu. Reszta nadgarstka nie musi się przy tym przechylać.\n\nSama budowa jest prosta: adapter na kołnierz, frezowane ramię i mosiężna tuleja w zacisku. Do tego owalna przyssawka Schmalz SAOF 60x23, z numerem katalogowym. Chwytak waży około 0,44 kg, a z detalem około 1,55 kg. (Warto zaznaczyć - zero mojej ingerencji, Claude dobrał to SAM)"
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/claude-3d-builds-chwytak-podcisnieniowy-odlozenie.jpg",
+      "alt": "Robot odkłada pomarańczowy detal na zieloną podstawkę, przyssawka trzyma go z boku, a otwór detalu jest pionowo",
+      "podpis": "Po obrocie J6: otwór jest pionowo, a przyssawka trzyma detal z boku. Zakładka Try it pokazuje sam ruch, bez symulacji podciśnienia."
+    },
+    {
+      "type": "tekst",
+      "body": "## Ramię ma zapas 20\n\nClaude sprawdził wytrzymałość ramienia. Obciążył je siłami po 50 N w dwóch kierunkach naraz. Wyszło 13,5 MPa przy przyjętej granicy 276 MPa dla aluminium 6061-T6, czyli współczynnik bezpieczeństwa około 20. Ugięcie: 0,02 mm."
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/claude-3d-builds-chwytak-podcisnieniowy-wytrzymalosc.jpg",
+      "alt": "Mapa naprężeń ramienia chwytaka z panelem wyników: ugięcie 0,0222 mm i współczynnik bezpieczeństwa 20",
+      "podpis": "Test ramienia. Ugięcie na rysunku jest powiększone 210 razy."
+    },
+    {
+      "type": "tekst",
+      "body": "## Lista do sprawdzenia przed wykonaniem\n\nTę listę Claude dołączył do projektu sam:\n\n- **Kołek Ø5 od strony robota.** W modelu jest m6, a w otworze H7 może siedzieć ciasno. Lepiej dać h6, żeby chwytak dało się łatwo zdjąć.\n- **Eżektor.** Schmalz SCPSi 07 jest na liście zakupów, ale Claude nie potwierdził, czy ma zawór zwrotny i co zrobi przy zaniku zasilania.\n- **Szczelność.** Warga przyssawki wychodzi do 2 mm na promień detalu.\n- **Zakresy osi i położenie stanowisk.** Przyjęte przez Claude'a, do sprawdzenia w RT ToolBox3.\n- **Nagłe zatrzymanie robota.** Nie było liczone.\n- **Śruby i zmęczenie.** Test ramienia ich nie obejmuje.\n\nEżektor da się sprawdzić od razu. Według instrukcji zawór zwrotny jest wbudowany, a zachowanie po zaniku zasilania zależy od wersji: NO dalej ssie, NC przestaje wytwarzać podciśnienie, a IMP zostaje w ostatnim stanie. Przy NC detal 1,1 kg wisi już tylko na zaworze zwrotnym i szczelności wargi. Tej samej, którą trzeba dopiero sprawdzić.\n\nJa swoją lekcję z chwytakami już dostałem. To, że [detal obraca się w palcach](/blog/pozornie-latwe-miejsca-projektu/), wyszło dopiero przy uruchomieniu.\n\n## 3D Builds w skrócie\n\nFunkcja wyszła 21 grudnia 2026 razem z modelem Opus 5.6 i jest w wersji beta. Dla konstruktora najważniejsze jest to:"
+    },
+    {
+      "type": "tabela",
+      "markdown": "| Temat | Jak to wygląda dziś |\n|:---|:---|\n| Dostęp | Plany Pro, Max i Ultra. Projekt zużywa więcej limitu niż zwykła rozmowa. |\n| Co wczytasz | STEP (do 400 MB), STL, 3MF, OBJ. Plików .ipt czy .sldprt nie. |\n| Co wyeksportujesz | STEP, STL, 3MF |\n| Edycja | Polecenie słowne, wskazanie miejsca na modelu, wpisanie wymiaru albo edycja ręczna. Jest też pomiar, przekrój i historia wersji. |\n| Try it | Scena, w której sprawdzasz działanie projektu |\n| Build it | Lista zakupów, kroki wykonania i pliki części |\n| Test wytrzymałości | Szacunkowy, jedna część naraz, bez połączeń i uderzeń |\n| Język | Rozmowa po polsku, przyciski po angielsku |"
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/claude-3d-builds-chwytak-podcisnieniowy-obrobka.jpg",
+      "alt": "Animacja frezowania ramienia chwytaka w imadle z listą kroków wykonania i przyciskami pobierania plików STEP",
+      "podpis": "Zakładka Build it: frezowanie ramienia krok po kroku, obok pliki STEP poszczególnych części."
+    },
+    {
+      "type": "tekst",
+      "body": "## Gdzie to może pomóc konstruktorowi?\n\n**Koncepcja przed wyceną.** Klient pyta o chwytak, a Ty masz model detalu i robota. Zamiast jednego szkicu pokazujesz trzy warianty z masą i wstępnym doborem przyssawek. Dopiero wybrany rysujesz porządnie w swoim CAD. Tutaj Claude sam podsunął dwa kolejne: podpórkę pod detalem albo chwyt kilkoma mniejszymi przyssawkami za ścianę z otworem.\n\n**Proste oprzyrządowanie.** Szczęki do imadła, przymiar albo uchwyt czujnika pod druk 3D.\n\n**Pytania do własnego projektu.** Wrzucasz swój STEP i pytasz, co tu jest najsłabsze. Odpowiedź trzeba sprawdzić, ale samo przypomnienie o nagłym zatrzymaniu robota może oszczędzić poprawek na uruchomieniu.\n\n## Czego mi brakuje: drzewa operacji i dokumentacji\n\nNa wyjściu masz STEP bez historii operacji. W Inventorze to będzie zaimportowana bryła, bez drzewa i parametrów. Przy adapterze na kołnierz da się z tym żyć. Moduł, który za pół roku ma wrócić w trzech wymiarach, narysowałbym od nowa.\n\nZostaje też dokumentacja: tolerancje, pasowania, chropowatość i BOM z kodami, które ktoś naprawdę zamówi. Pod projektem dalej podpisuję się ja.\n\nI jedna rzecz organizacyjna: zanim wrzucisz tam model od klienta, sprawdź, co masz w umowie o poufności. Uważaj też przy wysyłaniu dalej, bo według Anthropic plik STEP z 3D Builds może zawierać resztki danych części, którą wcześniej usunąłeś.\n\n## Czy to początek czegoś nowego?\n\nMoim zdaniem może być. Po 22 minutach miałem koncepcję, o której da się normalnie rozmawiać: z doborem, liczbami i listą rzeczy do sprawdzenia 🤯\n\nTo był jednak jeden detal, jeden robot i jedna przyssawka. Przy złożeniu na 300 części może to wyglądać zupełnie inaczej.\n\n**Jaki zespół ze swojej maszyny dalibyście mu na pierwszy test?**\n\n## Źródła\n\n- Anthropic: [Introducing Claude 3D Builds](https://claude.com/changelog/design-3d-parts-in-claude), 21.12.2026\n- Anthropic, Centrum pomocy: [3D Builds: formaty, edycja, testy i ograniczenia](https://support.claude.com/en/articles/19151300)\n- Schmalz: [karta przyssawki SAOF 60x23 NBR-45 G1/4](https://www.schmalz.com/en/products/automation-743270/vacuum-grippers-746238/vacuum-suction-cups-301609/flat-suction-cups-oval-302593/flat-suction-cups-saof-oval-303953/10.01.05.00559), [instrukcja eżektora SCPSi](https://media.schmalz.com/MAM_Library/Dokumente/Bedienungsanleitung/30/3030/303001/30300100424/43397f52d3ed_BAL_30.30.01.00424_en-EN.pdf)\n- Wyniki i lista uwag do chwytaka: mój projekt z filmu powyżej"
+    }
+  ]
+}

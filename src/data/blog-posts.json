@@ -1,5 +1,18 @@
 [
   {
+    "slug": "claude-3d-builds-chwytak-podcisnieniowy",
+    "title": "Koncepcja chwytaka do robota w 22 minuty. Co potrafi Claude 3D Builds?",
+    "seoTitle": "Claude 3D Builds: koncepcja chwytaka w 22 minuty",
+    "description": "Claude zaprojektował mi koncepcję chwytaka podciśnieniowego do robota. Co policzył sam, co trzeba sprawdzić i co 3D Builds może dać konstruktorom maszyn?",
+    "date": "2026-12-22",
+    "image": "/img/blog/claude-3d-builds-chwytak-podcisnieniowy-robot.jpg",
+    "tags": [
+      "praca konstruktora",
+      "CAD",
+      "pneumatyka"
+    ]
+  },
+  {
     "slug": "ile-maszyny-specjalnej-w-maszynie-specjalnej",
     "title": "Ile maszyny specjalnej jest w maszynie specjalnej?",
     "seoTitle": "Standaryzacja maszyn. Ile czasu zyskuje konstruktor?",
