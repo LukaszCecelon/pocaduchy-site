@@ -76,18 +76,6 @@ function przekazDoGoogle({statystyki, reklamy}) {
   });
 }
 
-// Odslona strony, na ktorej czytelnik wlasnie zgodzil sie na statystyki.
-// Pierwsza odslona wyszla przed zgoda, bez cookies, i GA4 nie powtarza jej po
-// zgodzie: wizyta trafiala do raportow bez strony wejscia ("(not set)"),
-// a czytelnik jednej strony nie mial zadnej odslony.
-function zglosOdslonePoZgodzie() {
-  window.dataLayer = window.dataLayer || [];
-  function gtag() {
-    window.dataLayer.push(arguments);
-  }
-  gtag('event', 'page_view');
-}
-
 // Cookies piksela OpenAI: identyfikator klikniecia w reklame i przegladarki.
 const COOKIES_OPENAI = ['__oppref', '__obref'];
 
@@ -163,12 +151,8 @@ export default function BanerZgody() {
   }, []);
 
   function zdecyduj(zgoda) {
-    const przedtem = odczytajZgode();
     zapiszZgode(zgoda);
     przekazDoGoogle(zgoda);
-    if (zgoda.statystyki === 'granted' && przedtem.statystyki !== 'granted') {
-      zglosOdslonePoZgodzie();
-    }
     wlaczReklamy(zgoda);
     setWidoczny(false);
     setSzczegoly(false);
