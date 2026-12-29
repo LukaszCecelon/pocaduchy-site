@@ -93,6 +93,38 @@ const USLUGI_JSON_LD = {
   ],
 };
 
+// Sam adres pod przyciskiem. Przycisk otwiera program pocztowy, a kto czyta
+// poczte w przegladarce, czesto go nie ma i po kliknieciu nic sie nie dzieje.
+function AdresDoSkopiowania({tekst, kopiuj, skopiowano}) {
+  const [gotowe, setGotowe] = React.useState(false);
+  const adres = React.useRef(null);
+  if (!tekst || !kopiuj) return null;
+
+  async function skopiuj() {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setGotowe(true);
+    } catch {
+      // Schowek zablokowany albo stara przegladarka: zaznaczamy adres.
+      window.getSelection()?.selectAllChildren(adres.current);
+    }
+  }
+
+  return (
+    <p className={styles.ctaAdres}>
+      {tekst} <strong ref={adres}>{CONTACT_EMAIL}</strong>{' '}
+      <button
+        type="button"
+        onClick={skopiuj}
+        data-zdarzenie="kontakt_kopiuj"
+        data-miejsce="uslugi_kontakt"
+        className={styles.ctaKopiuj}>
+        <span aria-live="polite">{gotowe ? skopiowano : kopiuj}</span>
+      </button>
+    </p>
+  );
+}
+
 export default function Uslugi() {
   return (
     <Layout
@@ -203,6 +235,11 @@ export default function Uslugi() {
           className={`${styles.ctaButton} pc-cut`}>
           {cta.przycisk}
         </a>
+        <AdresDoSkopiowania
+          tekst={cta.adres}
+          kopiuj={cta.kopiuj}
+          skopiowano={cta.skopiowano}
+        />
       </div>
     </Layout>
   );
