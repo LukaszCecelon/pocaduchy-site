@@ -189,6 +189,17 @@ const config = {
             from: '/wiedza/elementy/pozycjonowanie-czesci-w-maszynie',
             to: '/wiedza/pozycjonowanie-czesci-w-maszynie/',
           },
+          // Adresy z literowka, ktore podaly odpowiedzi AI Google i w ktore
+          // ktos kliknal (GSC, 28.07-27.12.2026). Pozostale wymyslone adresy
+          // obsluguje podpowiedz na stronie 404 (src/lib/podpowiedz404.mjs).
+          {
+            from: [
+              '/wiedza/rowki-pod-pierscienie-osadcze-segera',
+              '/wiedza/rowki-po-pierscienie-osadcze-seger',
+            ],
+            to: '/wiedza/rowki-pod-pierscienie-osadcze-seger/',
+          },
+          {from: '/narzedzia/pierscieni-osadcze', to: '/narzedzia/pierscienie-osadcze/'},
         ],
       },
     ],
@@ -234,6 +245,7 @@ const config = {
               'ATEX',
               'druk 3D',
               'dobór materiałów konstrukcyjnych',
+              'AI w projektowaniu CAD',
             ],
           },
           {

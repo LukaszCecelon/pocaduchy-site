@@ -37,7 +37,7 @@ const AUTOR_JSON_LD = {
     description: tresc.biogram,
     email: CONTACT_EMAIL,
     url: `${SITE_URL}/o-mnie/`,
-    image: `${SITE_URL}/img/pocaduchy-logo-transparent.png`,
+    image: `${SITE_URL}/img/lukasz-cecelon-robot.jpg`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Mielec',
