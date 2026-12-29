@@ -95,19 +95,23 @@ const USLUGI_JSON_LD = {
 
 // Sam adres pod przyciskiem. Przycisk otwiera program pocztowy, a kto czyta
 // poczte w przegladarce, czesto go nie ma i po kliknieciu nic sie nie dzieje.
-function AdresDoSkopiowania({tekst, kopiuj, skopiowano}) {
-  const [gotowe, setGotowe] = React.useState(false);
+// Napis przycisku wraca po chwili do poczatkowego, zeby stare „Skopiowano”
+// nie potwierdzalo proby, ktora sie nie udala.
+function AdresDoSkopiowania({tekst, napisy}) {
+  const [napis, setNapis] = React.useState('kopiuj');
   const adres = React.useRef(null);
-  if (!tekst || !kopiuj) return null;
+  if (!tekst || !napisy.kopiuj) return null;
 
   async function skopiuj() {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
-      setGotowe(true);
+      setNapis('skopiowano');
     } catch {
       // Schowek zablokowany albo stara przegladarka: zaznaczamy adres.
       window.getSelection()?.selectAllChildren(adres.current);
+      setNapis('zaznaczono');
     }
+    setTimeout(() => setNapis('kopiuj'), 4000);
   }
 
   return (
@@ -119,7 +123,7 @@ function AdresDoSkopiowania({tekst, kopiuj, skopiowano}) {
         data-zdarzenie="kontakt_kopiuj"
         data-miejsce="uslugi_kontakt"
         className={styles.ctaKopiuj}>
-        <span aria-live="polite">{gotowe ? skopiowano : kopiuj}</span>
+        <span aria-live="polite">{napisy[napis]}</span>
       </button>
     </p>
   );
@@ -237,8 +241,11 @@ export default function Uslugi() {
         </a>
         <AdresDoSkopiowania
           tekst={cta.adres}
-          kopiuj={cta.kopiuj}
-          skopiowano={cta.skopiowano}
+          napisy={{
+            kopiuj: cta.kopiuj,
+            skopiowano: cta.skopiowano,
+            zaznaczono: cta.zaznaczono,
+          }}
         />
       </div>
     </Layout>
