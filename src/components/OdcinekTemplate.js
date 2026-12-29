@@ -7,7 +7,7 @@ import {SITE_URL, absolutePageUrl, formatShortDatePl} from '@site/src/lib/site';
 import epizody from '@site/src/data/episodes.json';
 import narzedziaTresc from '@site/content/narzedzia.json';
 import postyBloga from '@site/src/data/blog-posts.json';
-import PasekWspolpracy, {maPasek} from '@site/src/components/PasekWspolpracy';
+import PasekWspolpracy, {LinkWspolpracy, maPasek} from '@site/src/components/PasekWspolpracy';
 import {powiazaneDla} from '@site/src/lib/powiazania';
 import styles from './OdcinekTemplate.module.css';
 
@@ -106,6 +106,9 @@ export default function OdcinekTemplate({
             <p className={styles.meta}>
               {kanal ? <span>{formatShortDatePl(kanal.published)}</span> : null}
               {czasTrwania ? <span>{czasTrwania}</span> : null}
+              {maPasek(permalink) ? (
+                <LinkWspolpracy miejsce="odcinek" className={styles.metaLink} />
+              ) : null}
             </p>
           </header>
 

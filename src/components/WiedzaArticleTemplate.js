@@ -4,7 +4,7 @@ import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import BlockRenderer from './BlockRenderer';
 import Powiazane from './Powiazane';
-import PasekWspolpracy from './PasekWspolpracy';
+import PasekWspolpracy, {LinkWspolpracy} from './PasekWspolpracy';
 import TekstInline, {bezZnacznikow} from './TekstInline';
 import {SITE_URL, absolutePageUrl, formatLongDatePl} from '@site/src/lib/site';
 import styles from './WiedzaArticleTemplate.module.css';
@@ -107,7 +107,10 @@ export default function WiedzaArticleTemplate({
               {description ? <p className={styles.lead}>{description}</p> : null}
               {date ? (
                 <p className={styles.meta}>
-                  <time dateTime={date}>{formatLongDatePl(date)}</time> · Łukasz Cecelon
+                  <span>
+                    <time dateTime={date}>{formatLongDatePl(date)}</time> · Łukasz Cecelon
+                  </span>
+                  <LinkWspolpracy miejsce="wiedza" className={styles.metaLink} />
                 </p>
               ) : null}
               <BlockRenderer blocks={blocks} />

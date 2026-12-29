@@ -14,6 +14,23 @@ export function maPasek(adres) {
   return (tresc.strony || []).includes(zUkosnikiem(adres || ''));
 }
 
+// Krotka wersja na gorze strony, w wierszu z data i autorem. Nie zajmuje
+// miejsca nad trescia, wiec tablica albo film zostaja tam, gdzie byly. Osobna
+// nazwa zdarzenia: wspolpraca_pasek ma w GA4 wlasna historie i dalej znaczy
+// klikniecie paska pod trescia.
+export function LinkWspolpracy({miejsce, className}) {
+  if (!tresc.link) return null;
+  return (
+    <Link
+      to="/uslugi/"
+      data-zdarzenie="wspolpraca_gora"
+      data-miejsce={miejsce}
+      className={className}>
+      {tresc.link}
+    </Link>
+  );
+}
+
 export default function PasekWspolpracy({miejsce}) {
   if (!tresc.tekst || !tresc.link) return null;
   return (

@@ -4,7 +4,7 @@ import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import BlockRenderer from './BlockRenderer';
 import Powiazane from './Powiazane';
-import PasekWspolpracy, {maPasek} from './PasekWspolpracy';
+import PasekWspolpracy, {LinkWspolpracy, maPasek} from './PasekWspolpracy';
 import {powiazaneDla} from '@site/src/lib/powiazania';
 import posts from '@site/src/data/blog-posts.json';
 import oMnie from '@site/content/o-mnie.json';
@@ -315,6 +315,9 @@ export default function BlogArticleTemplate({
                 className={styles.metaLink}>
                 Pierwotnie na LinkedIn ↗
               </a>
+            ) : null}
+            {maPasek(permalink) ? (
+              <LinkWspolpracy miejsce="artykul" className={styles.metaLink} />
             ) : null}
           </div>
 
