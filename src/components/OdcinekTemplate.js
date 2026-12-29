@@ -7,6 +7,7 @@ import {SITE_URL, absolutePageUrl, formatShortDatePl} from '@site/src/lib/site';
 import epizody from '@site/src/data/episodes.json';
 import narzedziaTresc from '@site/content/narzedzia.json';
 import postyBloga from '@site/src/data/blog-posts.json';
+import PasekWspolpracy, {maPasek} from '@site/src/components/PasekWspolpracy';
 import {powiazaneDla} from '@site/src/lib/powiazania';
 import styles from './OdcinekTemplate.module.css';
 
@@ -203,6 +204,8 @@ export default function OdcinekTemplate({
             </div>
           </section>
         )}
+
+        {maPasek(permalink) ? <PasekWspolpracy miejsce="odcinek" /> : null}
 
         <p className={styles.powrot}>
           <Link to="/odcinki/">Wszystkie odcinki</Link>

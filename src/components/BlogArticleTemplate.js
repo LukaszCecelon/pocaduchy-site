@@ -4,7 +4,7 @@ import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import BlockRenderer from './BlockRenderer';
 import Powiazane from './Powiazane';
-import {powiazaneDla} from '@site/src/lib/powiazania';
+import PasekWspolpracy, {maPasek} from './PasekWspolpracy';
 import {powiazaneDla} from '@site/src/lib/powiazania';
 import posts from '@site/src/data/blog-posts.json';
 import oMnie from '@site/content/o-mnie.json';
@@ -336,6 +336,8 @@ export default function BlogArticleTemplate({
         </article>
 
         <Powiazane url={permalink} pomin={narzedzia} typy={['wiedza', 'odcinek', 'przelicznik', 'narzedzie']} />
+
+        {maPasek(permalink) ? <PasekWspolpracy miejsce="artykul" /> : null}
 
         {/* Dyskusja toczy się pod oryginalnym postem na LinkedIn — pokazujemy
             przycisk tylko wtedy, gdy artykuł ma podany link. */}

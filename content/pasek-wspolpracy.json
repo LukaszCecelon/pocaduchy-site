@@ -1,5 +1,12 @@
 {
-  "_opis": "Pasek o współpracy pod tablicami Wiedzy i kalkulatorami. Puste pola = paska nie ma.",
+  "_opis": "Pasek o współpracy pod tablicami Wiedzy, kalkulatorami i stronami z listy \"strony\" (wpisy i odcinki o chwytakach i stanowiskach). Puste pola = paska nie ma. Adres zawsze z ukośnikiem na końcu.",
   "tekst": "Potrzebujesz konstruktora do maszyny albo stanowiska? Biorę zlecenia projektowe, od pojedynczego podzespołu po całe urządzenie.",
-  "link": "Zakres współpracy →"
+  "link": "Zakres współpracy →",
+  "strony": [
+    "/blog/claude-3d-builds-chwytak-podcisnieniowy/",
+    "/blog/pozornie-latwe-miejsca-projektu/",
+    "/blog/projektowanie-wielobrylowe-case-study/",
+    "/odcinki/chwytak-robota-tool-changer/",
+    "/odcinki/baza-pod-hot-stamping-maly-detal/"
+  ]
 }

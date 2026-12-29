@@ -1,11 +1,19 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import tresc from '@site/content/pasek-wspolpracy.json';
+import {zUkosnikiem} from '@site/src/lib/powiazania';
 import styles from './PasekWspolpracy.module.css';
 
 // Dyskretna informacja pod tablicami Wiedzy i kalkulatorami, ze autor bierze
 // zlecenia projektowe. Teksty w content/pasek-wspolpracy.json; puste pola =
 // paska nie ma, wiec strona wyglada jak dotad.
+//
+// Wpisy i odcinki maja pasek tylko z listy "strony" w tym samym pliku: temat
+// ma byc bliski zleceniom, zeby nie wisial pod kazdym tekstem.
+export function maPasek(adres) {
+  return (tresc.strony || []).includes(zUkosnikiem(adres || ''));
+}
+
 export default function PasekWspolpracy({miejsce}) {
   if (!tresc.tekst || !tresc.link) return null;
   return (
