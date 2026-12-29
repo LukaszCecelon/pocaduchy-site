@@ -1,5 +1,18 @@
 [
   {
+    "slug": "claude-3d-builds-model-3d-ze-zdjec",
+    "title": "Claude 3D Builds: hit czy kit? Model 3D z 7 zdjęć i 2 wymiarów",
+    "seoTitle": "Model 3D ze zdjęć: test Claude 3D Builds + raport",
+    "description": "Claude odtworzył mi mechanizm w 3D z 7 zdjęć i 2 wymiarów. Średni błąd 4,5%, znaleziona przyczyna wady i wydruk. Pełny raport PDF do pobrania.",
+    "date": "2026-12-29",
+    "image": "/img/blog/claude-3d-builds-model-3d-ze-zdjec-okladka.jpg",
+    "tags": [
+      "praca konstruktora",
+      "CAD",
+      "druk 3D"
+    ]
+  },
+  {
     "slug": "claude-3d-builds-chwytak-podcisnieniowy",
     "title": "Koncepcja chwytaka do robota w 22 minuty. Co potrafi Claude 3D Builds?",
     "seoTitle": "Claude 3D Builds: koncepcja chwytaka w 22 minuty",

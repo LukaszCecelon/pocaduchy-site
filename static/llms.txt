@@ -2,7 +2,7 @@
 
 > Polski serwis Łukasza Cecelona o konstruowaniu maszyn: CAD, dokumentacja techniczna, dobór elementów, produkcja, montaż i praktyczne narzędzia inżynierskie.
 >
-> Ostatnia aktualizacja: 2026-12-20.
+> Ostatnia aktualizacja: 2026-12-29.
 
 Treść jest po polsku i jest kierowana do konstruktorów, inżynierów mechaników, technologów oraz studentów. Artykuły łączą praktykę projektową autora z danymi producentów i publicznymi podglądami norm. Tablice i kalkulatory pomagają w doborze, ale nie zastępują aktualnej normy, karty konkretnego produktu ani obliczeń nośności.
 
@@ -33,6 +33,7 @@ Treść jest po polsku i jest kierowana do konstruktorów, inżynierów mechanik
 ## Artykuły
 
 - [Archiwum artykułów](https://pocaduchy.pl/blog/): wszystkie teksty o pracy konstruktora, CAD, doborze elementów i organizacji projektu.
+- [Model 3D ze zdjęć: test Claude 3D Builds](https://pocaduchy.pl/blog/claude-3d-builds-model-3d-ze-zdjec/): Claude odtworzył ruchomy docisk folii (14 elementów) z 7 zdjęć i 2 wymiarów. Średni błąd 1,5 mm (4,5%), po korekcie skali według CAD 0,2 mm. Metoda bundle adjustment, przyczyna wady mechanizmu, czas i koszt, pełny raport PDF.
 - [Koncepcja chwytaka do robota w 22 minuty (Claude 3D Builds)](https://pocaduchy.pl/blog/claude-3d-builds-chwytak-podcisnieniowy/): test nowej funkcji Claude'a na chwytaku podciśnieniowym do robota Mitsubishi RV-8CRL. Co Claude dobrał i policzył sam, lista rzeczy do sprawdzenia przed wykonaniem, formaty (STEP, STL, 3MF, OBJ) i ograniczenia 3D Builds z punktu widzenia konstruktora.
 - [Ile maszyny specjalnej jest w maszynie specjalnej](https://pocaduchy.pl/blog/ile-maszyny-specjalnej-w-maszynie-specjalnej/): kiedy zwraca się standaryzacja w projektowaniu maszyn. Szklane drzwi zaprojektowane raz i użyte 20 razy; przygotowanie modułu do biblioteki (6 h) zwraca się po 2 użyciach w porównaniu z rysowaniem od zera i po 6 w porównaniu z przeróbką kopii. Do tego kalkulator czasu konstruktora i karuzela PDF.
 - [Lider zespołu konstrukcyjnego](https://pocaduchy.pl/blog/lider-zespolu-konstrukcyjnego/): jak pogodzić projektowanie z prowadzeniem zespołu konstruktorów: budżet 40 godzin tygodnia lidera, priorytety zgłoszeń od P0 do P3, przybliżenie Kingmana oraz PDF i aplikacja EMOS 1.2 do pobrania.

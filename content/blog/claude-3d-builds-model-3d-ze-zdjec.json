@@ -1,0 +1,163 @@
+{
+  "slug": "claude-3d-builds-model-3d-ze-zdjec",
+  "title": "Claude 3D Builds: hit czy kit? Model 3D z 7 zdjęć i 2 wymiarów",
+  "seoTitle": "Model 3D ze zdjęć: test Claude 3D Builds + raport",
+  "description": "Claude odtworzył mi mechanizm w 3D z 7 zdjęć i 2 wymiarów. Średni błąd 4,5%, znaleziona przyczyna wady i wydruk. Pełny raport PDF do pobrania.",
+  "date": "2026-12-29",
+  "image": "/img/blog/claude-3d-builds-model-3d-ze-zdjec-okladka.jpg",
+  "tags": [
+    "praca konstruktora",
+    "CAD",
+    "druk 3D"
+  ],
+  "related": [
+    "claude-3d-builds-chwytak-podcisnieniowy",
+    "weryfikacja-cad-przed-produkcja",
+    "projektowanie-z-niepelnymi-danymi"
+  ],
+  "faq": [
+    {
+      "pytanie": "Czy da się zrobić model 3D części ze zdjęć?",
+      "odpowiedz": "Tak, ale oprócz zdjęć potrzebne są zmierzone wymiary, bo same zdjęcia dają tylko proporcje. W teście Claude 3D Builds model z 7 zdjęć i 2 wymiarów miał średni błąd 1,5 mm (4,5%), a po korekcie skali według oryginalnego CAD-a 0,2 mm."
+    },
+    {
+      "pytanie": "Ile wymiarów trzeba zmierzyć, żeby odtworzyć część ze zdjęć?",
+      "odpowiedz": "Trzy, w tym jeden długi, na przykład długość korpusu. W tym teście były dwa i nie zgadzały się ze sobą o ok. 4%, a ze zdjęć nie wynikało, który jest zły. Trzeci wymiar by to pokazał."
+    },
+    {
+      "pytanie": "Kiedy użyć 3D Builds, a kiedy Inventora?",
+      "odpowiedz": "Gdy masz część, ale nie masz jej modelu CAD, wystarczy na start 3D Builds i suwmiarka. Do rysunków, tolerancji i pasowań zostaje Inventor. Plik STEP z 3D Builds nie ma historii operacji."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tekst",
+      "body": "**W skrócie:** [Claude 3D Builds](https://claude.com/resources/articles/claude-3d-builds) zrobił mi model 3D ze zdjęć: ruchomy docisk folii, 14 elementów razem ze sprężyną. Dostał 7 zdjęć i 2 wymiary. Wymiary wyszły średnio o 1,5 mm (4,5%) za małe, bo zawiodła skala. Po korekcie skali według mojego CAD-a średni błąd to 0,2 mm. Gdy napisałem, że ramię samo się zamyka, Claude znalazł przyczynę: przeoczony próg pod sprężyną. Poprawiony docisk wydrukowałem, a pełny raport (PDF, 28 stron) jest do pobrania na końcu wpisu."
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/claude-3d-builds-model-3d-ze-zdjec-okladka.jpg",
+      "alt": "Okładka wpisu Claude 3D Builds, hit czy kit: rysunek docisku folii jako model 3D, szkic żółtego ramienia, zdjęcia prototypu i Łukasz Cecelon przy robocie",
+      "wyrownanie": "pelna-szerokosc"
+    },
+    {
+      "type": "tekst",
+      "body": "Miałem do zrobienia w projekcie robotę, **która zawsze jest dla mnie ultra nudna**: przerysowanie elementu z rzeczywistości do CAD i zrobienie prototypu. Odkładałem to zadanie, ile tylko mogłem. No i pojawiło się narzędzie, **które ma potencjał zrobić to za mnie XD**"
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/claude-3d-builds-model-3d-ze-zdjec-prototyp.jpg",
+      "alt": "Trzy zdjęcia wydrukowanego docisku folii w dłoni: biały korpus z kwadratowym otworem, żółte ruchome ramię, sprężyna i dwie czarne rolki",
+      "podpis": "Element do narysowania przez Claude'a: zdjęcia mojego wstępnego prototypu."
+    },
+    {
+      "type": "tekst",
+      "body": "**Ważne:** sam element miałem już narysowany i wydrukowany. Na zdjęciach jest właśnie ten prototyp, a nie oryginał, który odtwarzałem. Miał jedną wadę, o której Claude na starcie nie wiedział. W raporcie PDF „oryginał” to właśnie ten prototyp.\n\n## Co dostał Claude: 7 zdjęć i 2 wymiary\n\n1. 7 zdjęć, w większości zrobionych pod kątem.\n2. Tylko 2 wymiary: średnicę zewnętrzną gumowej rolki (28 mm) i wielkość kwadratowego wycięcia (10 × 10 mm).\n3. Pracę podzieloną na kroki, żebym miał kontrolę nad tym, co się dzieje. Do zdjęć dopisałem: „Na razie niczego nie modeluj”.\n4. Zadanie: pierwszy model ma być 1:1 taki jak na zdjęciach, bez ulepszania.\n5. Opis problemu z działaniem, ale dopiero po powstaniu pierwszego modelu.\n6. Na koniec moje pliki STEP, z których zrobiłem te wydruki, do porównania z jego modelem.\n\nW trakcie poprawek dosłałem mu jeszcze 3 zmierzone średnice i jedno zdjęcie z zaznaczonym zawiasem.\n\n## Jak AI odczytuje wymiary ze zdjęć zrobionych pod kątem?\n\nPewnie część z Was przynajmniej raz w życiu przerysowywała coś na podstawie zdjęć. Ja nie ułatwiłem Claude'owi życia. Gdyby zastosował skalowanie „na pałę”, wymiary totalnie by się rozjechały: stosunek średnicy rolki do wycięcia wychodził wprost ze zdjęć od 2,52 do 3,04, a z podanych wymiarów wynosi 2,80.\n\nJak sobie poradził? Wykorzystał metodę **bundle adjustment** (wyrównanie wiązek), znaną z fotogrametrii. W dużym uproszczeniu:\n\n- wyznaczył na zdjęciach charakterystyczne punkty i obrysy części,\n- szukał takich wymiarów mechanizmu, parametrów obiektywu i położeń aparatu, żeby model 3D oglądany z tej samej perspektywy co prawdziwa część możliwie dokładnie pokrył się ze zdjęciem.\n\nCałość sprowadziła się do **364 odczytów i 98 niewiadomych**."
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/claude-3d-builds-model-3d-ze-zdjec-porownanie.jpg",
+      "alt": "Model 3D ze zdjęć: po lewej zdjęcia docisku folii rozłożonego i złożonego, po prawej model z Claude 3D Builds z tej samej perspektywy",
+      "podpis": "Po lewej zdjęcie, po prawej model narysowany z tego samego miejsca. Bundle adjustment by Claude 😁",
+      "wyrownanie": "pelna-szerokosc"
+    },
+    {
+      "type": "tekst",
+      "body": "## Jak 3D Builds tworzy model 3D?\n\nClaude nie klikał w programie CAD. Zapisał model jako tekst z parametrami, szkicami i operacjami, a 3D Builds zbudował z niego bryły. Wymiar wygląda tam na przykład tak: `param b_wysokosc = 22.5 mm in 20..26 mm`, czyli wartość z zakresem.\n\nSame operacje znasz z CAD-a: szkic boku, wyciągnięcie na szerokość, wycięcia. Pokażę Wam 3, moim zdaniem, najciekawsze części. Na planszach „B-V0” i „Model v4” to ten sam, pierwszy model.\n\n### Korpus\n\nPunkty odczytane ze zdjęć zamieniły się w szkic boku, a szkic w bryłę po sześciu operacjach."
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/claude-3d-builds-model-3d-ze-zdjec-korpus-szkic.jpg",
+      "alt": "Bok korpusu na zdjęciu z dziewięcioma numerami, pod nim szkic z tymi samymi numerami i wymiarami w milimetrach",
+      "podpis": "Te same numery na zdjęciu i na szkicu."
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/claude-3d-builds-model-3d-ze-zdjec-korpus-operacje.jpg",
+      "alt": "Sześć kroków budowy korpusu w Claude 3D Builds: blok, węższy blok na ucha, wnętrze, kieszeń, gniazdo pręta i otwory",
+      "podpis": "Korpus w sześciu operacjach."
+    },
+    {
+      "type": "tekst",
+      "body": "### Ramię ruchome\n\nTutaj Claude odczytał ze zdjęcia 33 punkty obrysu i zastąpił je prostymi i łukami, które da się zwymiarować. Punkty leżą średnio 0,2 mm od tego obrysu, a najdalej 0,6 mm."
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/claude-3d-builds-model-3d-ze-zdjec-ramie-szkic.jpg",
+      "alt": "Obrys żółtego ramienia z punktami odczytanymi na zdjęciu i ten sam obrys jako szkic z wymiarami, kątami i promieniem 16,35 mm",
+      "podpis": "Niebieskie punkty na szkicu to te same odczyty co na zdjęciu."
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/claude-3d-builds-model-3d-ze-zdjec-ramie-operacje.jpg",
+      "alt": "Sześć kroków budowy ramienia: boczne żebra, ucha wewnętrzne, płyta, środkowe żebro, szczelina widełek i otwory",
+      "podpis": "Ramię w sześciu operacjach. Na końcu płyty brakuje progu, do którego zaraz wrócimy."
+    },
+    {
+      "type": "tekst",
+      "body": "### Sprężyna naciągowa\n\nSprężyna ma 14 zwojów z drutu 1,5 mm. Jej zaczep wygina się w trzech kierunkach, więc jedno zdjęcie nie wystarczyło. Claude odczytał 50 punktów z trzech zdjęć i dopasował do nich jedną krzywą 3D."
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/claude-3d-builds-model-3d-ze-zdjec-sprezyna.jpg",
+      "alt": "Zaczep sprężyny na trzech zdjęciach z zaznaczonymi punktami i model sprężyny naciągowej: 14 zwojów, średnica 10,6 mm, drut 1,5 mm",
+      "podpis": "Zaczep na trzech zdjęciach i gotowa sprężyna w modelu."
+    },
+    {
+      "type": "tekst",
+      "body": "## Czy AI znajdzie przyczynę, gdy mechanizm nie działa?\n\nPo tym, jak dostałem model odtworzony ze zdjęć, napisałem taki prompt:\n\n> „Obserwacja właściciela egzemplarza jest następująca. Po rozłożeniu mechanizmu i puszczeniu żółtej dźwigni ramię natychmiast wraca w kierunku docisku folii. Nie utrzymuje się w pozycji otwartej. Nie znamy jeszcze potwierdzonej przyczyny. Porównaj tę obserwację z zapisaną prognozą dla egzemplarza i z zachowaniem modelu. Zachowaj pierwotny werdykt bez zmian. Podaj najbardziej prawdopodobną przyczynę i co najmniej jedną sensowną alternatywę. Dla każdej wskaż konkretny ślad w geometrii lub danych, okoliczność podważającą hipotezę i próbę rozstrzygającą. Powiedz, jakiego wyniku oczekujesz po tej próbie dla każdej hipotezy. Jeśli model zachowuje się inaczej niż oryginał, wskaż możliwe źródło rozbieżności. Niczego jeszcze nie poprawiaj. Sprawdź, jakich części ewentualnie brakuje na modelu 3D, który zrobiłeś, do tego, by element działał prawidłowo.”\n\nPowiem Wam: skubaniec znalazł 👀🔥\n\nNa końcu żółtej płyty jest próg wielkości ok. 2 × 4 mm. Po rozłożeniu sprężyna opiera się na nim i zamiast trzymać ramię otwarte, zamyka je. W pierwszym modelu Claude ten próg przeoczył i zapowiedział, że ramię zostanie otwarte. Dopiero po opisie objawu wrócił do zdjęć i go zauważył."
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/claude-3d-builds-model-3d-ze-zdjec-problem.jpg",
+      "alt": "Próg na końcu płyty widoczny na zdjęciach i brakujący w modelu, pod spodem przekrój: sprężyna oparta na progu zamyka ramię",
+      "podpis": "Analiza problemu zrobiona przez Claude'a. Próg widać na zdjęciach, a w pierwszym modelu go nie ma.",
+      "wyrownanie": "pelna-szerokosc"
+    },
+    {
+      "type": "tekst",
+      "body": "W poprawionej wersji próg zniknął, a ramię otwiera się do 100° zamiast 88,6°.\n\n## Jak dokładny jest model 3D ze zdjęć? Claude kontra mój STEP\n\nPo całej zabawie wrzuciłem do czatu moje 2 modele 3D, z których powstały wydruki na zdjęciach. Co się okazało? **Średni błąd modelu to 4,5%**, czyli 1,5 mm. Dużo czy mało? Moim zdaniem, jak na zdjęcia, które dostał, wystarczająco dobrze. Żaden wymiar nie wyszedł za duży:"
+    },
+    {
+      "type": "tabela",
+      "markdown": "| Wymiar | Ze zdjęć [mm] | Mój CAD [mm] | Błąd [mm] | Błąd [%] | Po korekcie skali [mm] |\n|:---|---:|---:|---:|---:|---:|\n| Długość korpusu | 53,0 | 55,5 | -2,5 | -4,5 | 0,0 |\n| Wysokość korpusu | 22,5 | 23,5 | -1,0 | -4,3 | +0,1 |\n| Szerokość korpusu | 42,5 | 44,0 | -1,5 | -3,4 | +0,5 |\n| Oś zawiasu od zamkniętego czoła | 45,7 | 48,0 | -2,3 | -4,8 | -0,1 |\n| Oś zawiasu od tyłu korpusu | 16,8 | 17,7 | -0,9 | -5,1 | -0,1 |\n| Oś zawiasu do osi rolek | 25,8 | 27,4 | -1,6 | -5,7 | -0,3 |\n| Oś kołka sprężyny od zamkniętego czoła | 24,4 | 25,5 | -1,1 | -4,3 | +0,1 |\n| Oś kołka sprężyny od tyłu korpusu | 13,0 | 13,6 | -0,6 | -4,4 | 0,0 |\n| Szerokość wnętrza korpusu | 30,0 | 31,0 | -1,0 | -3,2 | +0,4 |\n| Szerokość ramienia | 42,8 | 45,0 | -2,2 | -4,9 | -0,2 |\n| Oś zawiasu do końca dźwigni | 48,1 | 50,6 | -2,5 | -5,0 | -0,3 |\n| Środek gniazda od zamkniętego czoła | 12,5 | 13,0 | -0,5 | -3,8 | +0,1 |\n| **Średnio, bez znaku** | | | **1,5** | **4,5** | **0,2** |"
+    },
+    {
+      "type": "tekst",
+      "body": "Proporcje były dobre, zawiodła skala. Zdjęcia dają same proporcje, a milimetry trzeba podać osobno. Moje dwa wymiary nie zgadzały się ze sobą o ok. 4%, a Claude zamiast zapytać, po prostu je uśrednił. Według jego późniejszych wyliczeń rolka ma raczej 30 mm, a nie 28 mm, które podałem. To jeszcze do sprawdzenia suwmiarką.\n\nPo powiększeniu całego modelu o 4,7% średni błąd spada do 0,2 mm, a największy do 0,5 mm. Tylko że do tej poprawki potrzebny był już mój CAD."
+    },
+    {
+      "type": "obraz",
+      "src": "/img/blog/claude-3d-builds-model-3d-ze-zdjec-skala.jpg",
+      "alt": "Obrys modelu ze zdjęć nałożony na oryginalny CAD: po lewej za mały, po prawej po powiększeniu o 4,7 procent prawie pokrywa się z oryginałem",
+      "podpis": "Szare i żółte pola to mój CAD, rolkę 30 mm wyliczył Claude. Niebieska linia to model ze zdjęć, po prawej już po korekcie skali.",
+      "wyrownanie": "pelna-szerokosc"
+    },
+    {
+      "type": "tekst",
+      "body": "## Co jeszcze poszło nie tak?\n\n- **Zmiany, o które nie prosiłem.** Przy poprawianiu otwierania Claude wymienił też zawias i zmienił otwory na kołek sprężyny. Jedno i drugie trzeba było cofnąć.\n- **Zgodny obrys, zły model.** Obrys pokrywał się ze zdjęciami mimo złej skali i brakującego progu.\n- **Słaby punkt konstrukcji.** Gdy ramię zatrzaśnie się bez walca, do którego dociska folię, docisk może pęknąć. Z obliczeń współczynnik bezpieczeństwa wyszedł najwyżej 0,45 dla ramienia i 0,32 dla korpusu, a wymagane było 1,5.\n\n## Wydruk poprawionego modelu\n\nOczywiście nie byłbym sobą, gdybym tych wypocin Claude'a (już po poprawce wymiarowej na podstawie moich modeli) nie wrzucił na wydruk 😁 Zobaczcie efekt końcowy:"
+    },
+    {
+      "type": "wideo",
+      "src": "/img/blog/claude-3d-builds-model-3d-ze-zdjec-wydruk.mp4",
+      "poster": "/img/blog/claude-3d-builds-model-3d-ze-zdjec-wydruk-poster.jpg",
+      "podpis": "Wydrukowany docisk folii w ruchu."
+    },
+    {
+      "type": "tekst",
+      "body": "## Ile to trwało i ile kosztowało?\n\nClaude pracował nad modelem ok. 7,5 godziny w dwa dni. Zmierzona część pracy, razem z pisaniem raportu, to co najmniej 58 mln tokenów, czyli ok. 33 USD (ok. 137 zł) według cennika API. Szacunek z pracą w tle, ale bez pierwszych czterech etapów, to 60-75 USD (249-311 zł). W abonamencie cały projekt zająłby szacunkowo 10-15% zwykłego tygodniowego limitu planu Max albo 50-75% limitu Pro.\n\n## Model 3D ze zdjęć: jak uniknąć poprawek?\n\nW raporcie jest 20 zasad pracy z 3D Builds. Cztery z nich najbardziej by tu pomogły:\n\n1. Zmierz trzy wymiary, w tym jeden długi. Sama długość korpusu zmniejszyłaby średni błąd z 1,5 do 0,2 mm.\n2. Wymień części, które zostają ze starego zespołu. U mnie to sprężyna, sworznie i rolki, więc reszta musi do nich pasować.\n3. Poproś o szkic przed i po oraz listę zmian, zanim powstanie bryła. Nowy zawias zobaczyłem dopiero w gotowym modelu.\n4. Wydrukuj najpierw sam zawias i gniazdo pręta, żeby sprawdzić pasowanie.\n\nDo tego jedna rzecz o samych zdjęciach: rób je z ok. 60 cm, z zoomem. Z kilkunastu centymetrów element leżący 2 cm głębiej wyglądał na mniejszy o 10-15%. Z 60 cm byłoby to 3%.\n\n## Czy konstruktorzy mogą spać spokojnie?\n\nNajkrócej mówiąc: ci, którzy aktywnie uczą się korzystać z AI w swojej codziennej pracy, moim zdaniem tak. Czeka nas era cyfrowych asystentów. Szczerze mówiąc, fajnie będzie robić przeglądy projektu bez zwoływania kilku osób z działu i zabierania im czasu.\n\nTrudne czasy zawodowo czekają ludzi, którzy od lat rysują ultra powtarzalne rzeczy. Tutaj nawet nie samo AI, ale jego możliwości w zakresie tworzenia deterministycznych narzędzi mogą bardzo dużo namieszać.\n\nJak 3D Builds radzi sobie z projektem od zera, pokazałem przy [koncepcji chwytaka do robota](/blog/claude-3d-builds-chwytak-podcisnieniowy/).\n\n## Pełny raport do pobrania\n\nRaport napisał Claude, jeszcze przed wydrukiem. Dlatego w środku przeczytasz, że części nie są wydrukowane."
+    },
+    {
+      "type": "plik",
+      "src": "/pliki/claude-3d-builds-model-3d-ze-zdjec-raport.pdf",
+      "tytul": "Od siedmiu zdjęć do pliku druku: pełny raport (PDF)",
+      "opis": "Metoda krok po kroku, szkice z wymiarami, tabele błędów, czas i koszty, 20 zasad pracy z 3D Builds i szablon zlecenia do skopiowania.",
+      "format": "PDF, 28 stron",
+      "waga": "4,1 MB"
+    },
+    {
+      "type": "tekst",
+      "body": "To nie wszystkie wnioski z tego case study. Na pewno pojawi się jeszcze publikacja o tym, ile tokenów i czasu kosztuje taka zabawa 🙃 Stay Tuned!\n\n## Źródła\n\n- Pomiary, tabele i obliczenia: [raport z pracy nad dociskiem folii (PDF)](/pliki/claude-3d-builds-model-3d-ze-zdjec-raport.pdf), 27-28.12.2026\n- Anthropic: [Introducing Claude 3D Builds](https://claude.com/changelog/design-3d-parts-in-claude), 21.12.2026, [pomoc 3D Builds: formaty, edycja, testy i ograniczenia](https://support.claude.com/en/articles/19151300)\n- Bundle adjustment: B. Triggs i in., [Bundle Adjustment: A Modern Synthesis](https://doi.org/10.1007/3-540-44480-7_21), 2000\n- Przeliczenie na złote: kurs średni NBP z 28.12.2026, 4,1433 zł za 1 USD"
+    }
+  ]
+}
