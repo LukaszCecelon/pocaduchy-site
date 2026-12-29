@@ -1,16 +1,17 @@
-// Zliczanie odslon przy przejsciach wewnatrz serwisu.
+// Klikniecia o wspolpracy (GA4) i odslony dla piksela OpenAI.
 //
-// Docusaurus to aplikacja jednostronicowa: klikniecie w menu nie przeladowuje
-// strony, wiec skrypt GA4 z <head> wysyla odslone tylko raz, przy wejsciu.
-// Bez tego modulu w statystykach widac wylacznie strone wejscia, a cala
-// dalsza wedrowka czytelnika przepada.
+// Odslon GA4 przy przejsciach wewnatrz serwisu ten modul NIE wysyla. Robi to
+// sam GA4: pomiar zaawansowany ma wlaczone zmiany strony na podstawie historii
+// przegladarki. Do 29.12.2026 szly z obu miejsc, wiec kazde przejscie liczylo
+// sie podwojnie, a nasza odslona niosla adres odsylajacy z poczatku wizyty
+// zamiast poprzedniej podstrony. Wylaczenie tej opcji w panelu GA4 (Strumien
+// danych, Pomiar zaawansowany, Wyswietlenia strony) ukryje przejscia.
 
 // Tytul dokumentu podmienia sie dopiero w kolejnej klatce animacji, juz po
-// zdarzeniu zmiany trasy (znany problem Docusaurusa, issue #7420). Gdybysmy
-// wyslali odslone od razu, kazda podstrona w raportach GA4 nosilaby nazwe tej
-// poprzedniej. Czekamy wiec na klatke, ale z zapadka czasowa: w karcie
-// schowanej w tle przegladarka wstrzymuje klatki i samo requestAnimationFrame
-// nigdy by nie zadzialalo.
+// zdarzeniu zmiany trasy (znany problem Docusaurusa, issue #7420). Odslona
+// wyslana od razu nosilaby nazwe poprzedniej podstrony. Czekamy wiec na
+// klatke, ale z zapadka czasowa: w karcie schowanej w tle przegladarka
+// wstrzymuje klatki i samo requestAnimationFrame nigdy by nie zadzialalo.
 function poOdrysowaniu(akcja) {
   let wykonane = false;
   const raz = () => {
@@ -54,19 +55,12 @@ if (typeof document !== 'undefined') {
 
 export function onRouteDidUpdate({location, previousLocation}) {
   // Pierwsze wywolanie po zaladowaniu strony pomijamy: ta odslona poszla juz
-  // z konfiguracji gtag i z loadera piksela. previousLocation jest wtedy puste.
+  // z loadera piksela. previousLocation jest wtedy puste.
   if (!previousLocation) return;
   if (previousLocation.pathname === location.pathname) return;
   if (typeof window === 'undefined') return;
 
   poOdrysowaniu(() => {
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'page_view', {
-        page_path: location.pathname + location.search,
-        page_location: window.location.href,
-        page_title: document.title,
-      });
-    }
     if (typeof window.oaiq === 'function') {
       window.oaiq('measure', 'page_viewed', {
         type: 'contents',

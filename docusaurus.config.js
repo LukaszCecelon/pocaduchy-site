@@ -46,6 +46,11 @@ for (const [hub, typ] of [
 // z panelu GA4, zeby wlaczyc zbieranie danych.
 const GA4_ID = 'G-JJ9Q0WW43T';
 
+// Pomiar (GA4 i piksel OpenAI) dziala tylko pod adresem produkcyjnym. Podglad
+// na localhost ma w skryptach te same identyfikatory, wiec bez tego warunku
+// nasze testy trafialy do statystyk jako zwykli czytelnicy.
+const NA_PRODUKCJI = '/(^|\\.)pocaduchy\\.pl$/.test(location.hostname)';
+
 // Wydawca Google AdSense. Skrypt reklam nie jest juz wpiety na sztywno:
 // laduje go dopiero zgoda na reklamy w banerze (src/components/BanerZgody.js,
 // funkcja window.pcReklamy z <head>). Weryfikacje witryny w AdSense
@@ -354,7 +359,7 @@ const config = {
                   // zgodzie oddajemy SDK przez jego wlasne cookie __oppref.
                   "window.pcOppref=(location.search.match(/[?&]oppref=([^&#]+)/)||[])[1]||null;" +
                   'window.pcPikselOpenAI=function(){' +
-                  'if(window.oaiq)return;' +
+                  `if(window.oaiq||!${NA_PRODUKCJI})return;` +
                   "if(window.pcOppref&&!/[?&]oppref=/.test(location.search))" +
                   "document.cookie='__oppref='+window.pcOppref+'; Max-Age=2592000; path=/; SameSite=Lax';" +
                   'var q=function(){q.q.push(arguments);};q.q=[];window.oaiq=q;' +
@@ -405,6 +410,7 @@ const config = {
                 innerHTML:
                   "window.dataLayer=window.dataLayer||[];" +
                   "function gtag(){dataLayer.push(arguments);}" +
+                  `if(!${NA_PRODUKCJI})window['ga-disable-${GA4_ID}']=true;` +
                   "gtag('js',new Date());" +
                   `gtag('config','${GA4_ID}',{anonymize_ip:true});`,
               },
